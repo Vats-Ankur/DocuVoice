@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "Production assets and CSP at Windows-style origin; desktop bridge simulated; sample imports",
+    "Piper voice folder, refresh and selection UI with simulated native bridge",
+    "Missing application module displays visible diagnostic instead of blank root",
+    "Static startup screen is present even without JavaScript"
+  ],
+  "note": "Chromium emulation, not native WebView2 execution"
+}

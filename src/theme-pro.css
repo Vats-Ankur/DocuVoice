@@ -1,0 +1,70 @@
+/* DocuVoice professional theme: Ink / Deep blue / Teal.
+   Loaded after styles.css. It only overrides tokens and colours; layout is unchanged. */
+:root{
+ --bg:#F5F7FA;--surface:#FFFFFF;--text:#0B1F33;--muted:#5B6B7D;--line:#E3E8EF;
+ --accent:#1D4E89;--accent-strong:#163E6E;--accent-light:#E8F0FA;--teal:#14A39A;
+ --paper:#FFFFFF;--highlight:#CDEFEA;--sidebar:#F0F3F7;--shadow:0 8px 30px #0B1F3314;
+ --focus:#2F7DE1;--danger-bg:#FDECEC;--danger:#A12A2A;
+}
+[data-theme=dark]{
+ --bg:#0E1621;--surface:#152131;--text:#E6EDF5;--muted:#93A3B5;--line:#24344A;
+ --accent:#6FA8E8;--accent-strong:#8CBBF0;--accent-light:#1E3550;--teal:#5FD4C8;
+ --paper:#182638;--highlight:#1F5C58;--sidebar:#111B28;--shadow:0 10px 36px #0006;
+ --focus:#8CBBF0;--danger-bg:#3A1C1F;--danger:#F2B8B5;
+}
+body{font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Brand */
+.brand{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-size:21px;font-weight:650;letter-spacing:-.4px;margin-bottom:28px}
+.brand-accent{color:var(--teal)}
+.brand-mark{background:none;width:40px;height:40px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px #0B1F3326}
+.brand-mark svg{width:40px;height:40px;display:block}
+.brand-sub{font-size:10px;font-weight:600;letter-spacing:.9px;text-transform:uppercase;margin-top:3px}
+
+/* Controls */
+.primary,.secondary{border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.1px}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme=dark] .primary{color:#0B1F33}
+.primary:hover:not(:disabled){filter:none;background:var(--accent-strong);border-color:var(--accent-strong)}
+.secondary{border-color:var(--line)}
+.sidebar-tabs button{font-weight:550}
+.sidebar-tabs button.selected{background:var(--accent-light);color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
+[data-theme=dark] .sidebar-tabs button.selected{color:var(--text)}
+.eyebrow{letter-spacing:1px;font-weight:650;text-transform:uppercase}
+
+/* Status colours */
+.local-dot,.mode-badge span{background:var(--teal)}
+.progress-track>div{background:linear-gradient(90deg,var(--accent),var(--teal))}
+.bookmarked{color:var(--teal)}
+.saved{color:var(--teal)}
+.error-banner{background:var(--danger-bg);color:var(--danger)}
+.drop-overlay{border-color:var(--accent)}
+.modal-backdrop{background:#0B1F3366}
+.end-mark{color:var(--muted);opacity:.6}
+
+/* File badges */
+.file-badge{background:#E8F0FA;color:#1D4E89;border-color:#C9D8EC;font-size:9.5px}
+.file-badge.pdf{background:#FCEBEA;color:#B4372F;border-color:#F3CFCC}
+.file-badge.docx{background:#E7EEFB;color:#2B5CB8;border-color:#CBD8F2}
+[data-theme=dark] .file-badge{background:#1E3550;color:#BFD6F2;border-color:#2C4766}
+[data-theme=dark] .file-badge.pdf{background:#3A2022;color:#F2B8B5;border-color:#5A2E31}
+[data-theme=dark] .file-badge.docx{background:#1D2E4F;color:#B7C9F2;border-color:#2D4370}
+
+/* Welcome screen */
+.welcome h1{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:650;letter-spacing:-1.2px;line-height:1.1}
+.welcome h1 em{font-style:normal;color:var(--teal);font-weight:650}
+.welcome>p{font-size:15px;line-height:1.7}
+.art-highlight{background:#14A39A33}
+.art-play{background:linear-gradient(135deg,#1D4E89,#14A39A);color:#fff;box-shadow:0 6px 22px #1D4E8940}
+.art-orbit{border-color:#1D4E8933}
+
+/* Reading highlights */
+.pdf-highlights div{background:#14A39A40}
+.pdf-content .textLayer span[data-start]:hover{background:#1D4E8926}
+[data-theme=dark] select,[data-theme=dark] select option,[data-theme=dark] select optgroup{background-color:var(--surface);color:var(--text)}
+[data-theme=dark] select option:checked{background-color:var(--accent-light)}
+@keyframes pulse{50%{box-shadow:0 0 0 5px #14A39A26}}
+
+/* Empty states use the interface font, not the reading serif */
+.sidebar-empty{font-family:inherit;font-size:13px;line-height:1.6}

@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Duplicate voice settings removed",
+    "Mouse sidebar resize and persistence",
+    "Text wheel zoom in/out",
+    "PDF wheel/pinch zoom",
+    "Centered larger controls at two window sizes"
+  ],
+  "errors": []
+}

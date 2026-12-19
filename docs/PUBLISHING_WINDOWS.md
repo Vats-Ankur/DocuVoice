@@ -1,0 +1,75 @@
+# Signing and publishing DocuVoice (GitHub + Microsoft Store), at no cost
+
+## 0. Why Windows blocks DocuVoice.exe today
+
+On this PC, **Smart App Control is on and enforced** (`VerifiedAndReputablePolicyState = 1`), and `DocuVoice.exe` is **not signed**.
+Smart App Control blocks unsigned programs that have no reputation, and unlike SmartScreen it offers **no "Run anyway" button**. Every Windows 11 user who has Smart App Control on would see the same block.
+
+What fixes it for everyone is a **code signature from a certificate authority that Windows trusts**. A self-signed certificate does not help other people.
+
+## 1. The important clarification: a Microsoft developer account is not a certificate
+
+| You get… | From | Cost | Does it sign your .exe for GitHub? |
+|---|---|---|---|
+| Microsoft Store **individual** developer account | Partner Center | **Free** (fee waived since Sept 2025; ID + selfie check) | **No.** It lets you list apps in the Store. |
+| Store-signed **MSIX** package | Microsoft re-signs it on certification | Free | Only the copy installed **from the Store** |
+| **SignPath Foundation** certificate for open-source projects | signpath.org | **Free** | **Yes.** It signs releases built by GitHub Actions. |
+| Azure **Artifact Signing** (formerly Trusted Signing) | Azure | Paid monthly subscription; check eligibility for individuals in your country | Yes |
+| Commercial OV certificate (Sectigo, SSL.com, …) | Certificate authority | Roughly US$200–400 a year | Yes |
+
+**The free route that covers both goals:** SignPath Foundation signs the GitHub releases, and the Microsoft Store listing points to that same signed installer.
+
+## 2. Step-by-step
+
+### Step A: Put DocuVoice on GitHub (you)
+1. Create a **public** repository (for example `DocuVoice`). The MIT licence is already in `LICENSE`.
+2. Turn on **2-factor authentication** on your GitHub account (SignPath requires it).
+3. Push the contents of `Source/` (not `node_modules`, `target`, or the old unsigned `Windows/` binaries).
+4. In the repository settings, go to **Security → Private vulnerability reporting → Enable** (`SECURITY.md` points people there).
+5. Tag the first release: `git tag v0.3.3 && git push origin v0.3.3`.
+   The workflow builds, tests, audits, and creates a **draft** release with `SHA256SUMS.txt` and a provenance attestation. It's unsigned until Step B is done.
+
+### Step B: Free code signing with SignPath Foundation (you apply; about 1–3 weeks)
+1. Apply at **https://signpath.org** → *Apply for a free certificate*. They check that:
+   * the licence is OSI-approved (MIT ✔) and the repository is public,
+   * the binaries are built only by CI from that repository (`windows-build.yml` ✔),
+   * at least one release already exists (Step A ✔),
+   * the README has a **code signing policy** section (already added to `README.md`; fill in your name).
+2. Once approved, in the SignPath web app:
+   * Create the project with slug **`docuvoice`** and connect your GitHub repository as a *Trusted Build System*.
+   * Add two artifact configurations, **`app-exe`** and **`installer`**, by pasting `.signpath/artifact-configurations/*.xml`.
+   * Create the signing policy **`release-signing`** (with approval if you want to approve every release).
+3. In GitHub → *Settings → Secrets and variables → Actions*:
+   * Secret **`SIGNPATH_API_TOKEN`**: the API token of a SignPath CI user with *submitter* rights.
+   * Variable **`SIGNPATH_ORGANIZATION_ID`**: your SignPath organisation ID.
+4. Push a new tag (for example `v0.3.4`). The workflow now signs **`docuvoice.exe` first, then the installer**. That order matters because Smart App Control also checks the installed program. The release job publishes both files. Check:
+   `Get-AuthenticodeSignature .\DocuVoice_0.3.4_x64-setup.exe` should show `Valid`.
+
+Note: with SignPath Foundation, the certificate's publisher name is **"SignPath Foundation"**, not your name. That's normal for this programme. SmartScreen reputation builds up per certificate and file over the first few hundred downloads.
+
+### Step C: Microsoft Store (you; free)
+1. Go to **https://storedeveloper.microsoft.com** → *Get started for free* → **Individual developer**. Sign in with a **personal** Microsoft account (not a work or school account) and complete the ID + selfie verification on your phone.
+2. In Partner Center: *Apps and games → New product → **EXE or MSI app*** → reserve the name **DocuVoice**. If it's taken, choose a variant such as "DocuVoice Reader".
+3. Build the Store installer variant (WebView2 is bundled offline, which the Store requires):
+   `npx tauri build --config src-tauri/tauri.microsoftstore.conf.json` (or add it as a CI step). It must be signed (Step B).
+4. Package page:
+   * **Installer URL:** the versioned, permanent GitHub release asset URL (`https://github.com/<you>/DocuVoice/releases/download/v0.3.4/DocuVoice_0.3.4_x64-setup.exe`). Never overwrite a file at an existing URL.
+   * **Silent install switch:** `/S` (NSIS).
+   * Architecture x64; language en-US.
+5. Store listing: description (reuse `longDescription` from `tauri.conf.json`), at least one screenshot (1366×768 or larger), the logo (300×300 from `branding/`), and the **privacy policy URL** (link to `PRIVACY.md` on GitHub). This is mandatory because the app has optional network features.
+6. Properties: category *Productivity*; age rating questionnaire (no user-generated content sharing, no purchases).
+7. Submit. Certification usually takes 1–3 business days.
+
+*Fully free alternative without SignPath for the Store only:* convert the installer to **MSIX** with the Microsoft *MSIX Packaging Tool* and upload it as an "MSIX or PWA app". Microsoft signs it during certification. This only helps Store users, not GitHub downloads.
+
+## 3. Running it on your own PC until then
+* **Recommended:** wait for the first signed CI build (Step B). Don't weaken your PC's protection for one app.
+* Turning Smart App Control **off** (Windows Security → App & browser control → Smart App Control) lets unsigned apps run. On many Windows 11 builds it **can't be turned back on without resetting Windows**, so this is your decision to make, and not something to ask your users to do.
+* **Building the Rust app locally is also blocked** while Smart App Control is on: `cargo` compiles small unsigned helper programs (build scripts) and Windows refuses to run them (`An Application Control policy has blocked this file`, os error 4551). The frontend (`npm test`, `npm run build`, `npm run preview`) works locally; the Windows app itself is built by GitHub Actions.
+* A **self-signed** certificate does not satisfy Smart App Control and only works on PCs where you manually trust that certificate. It isn't useful for public distribution.
+
+## 4. Release checklist
+- [ ] `npm test`, `npm run build`, `cargo test --locked` and both audits are green in CI
+- [ ] Version bumped in `package.json`, `package-lock.json`, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock`
+- [ ] Tag pushed; the draft release reviewed; `Get-AuthenticodeSignature` is `Valid` for both .exe files
+- [ ] Release published (taken out of draft); Store submission updated with the new installer URL

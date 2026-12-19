@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "Dark select option foreground/background contrast",
+    "Narration text preview",
+    "Local model discovery and bounded document question via simulated IPC",
+    "Assistant answer rendered as text, source navigation and close"
+  ],
+  "errors": [],
+  "note": "Native Ollama is simulated; not a real model inference test."
+}

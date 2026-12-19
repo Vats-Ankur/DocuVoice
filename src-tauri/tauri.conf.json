@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DocuVoice",
+  "version": "0.3.3",
+  "identifier": "app.docuvoice.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "DocuVoice",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 650,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Read documents. Listen naturally.",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      }
+    },
+    "publisher": "DocuVoice contributors",
+    "copyright": "Copyright (c) 2026 DocuVoice contributors. MIT License.",
+    "category": "Productivity",
+    "longDescription": "DocuVoice reads PDF, DOCX and TXT documents aloud with offline Windows and Piper voices, keeps your reading position and bookmarks, and can answer questions about a document with a local Ollama model. Documents stay on your computer unless you explicitly enable cloud narration.",
+    "licenseFile": "../LICENSE"
+  }
+}

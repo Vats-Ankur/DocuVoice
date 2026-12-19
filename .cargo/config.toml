@@ -1,0 +1,5 @@
+# Release hardening for the MSVC (official) Windows build:
+#  +crt-static          - no dependency on a separately installed VC++ runtime
+#  control-flow-guard   - Windows CFG exploit mitigation (ASLR/DEP/high-entropy VA are on by default)
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static", "-C", "control-flow-guard"]

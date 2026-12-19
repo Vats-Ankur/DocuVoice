@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';import {resolvePdfDestination} from '../src/lib/pdfDestination';
+const pdf:any={numPages:5,getDestination:async()=>[{num:9,gen:0},{name:'XYZ'},0,650,null],getPageIndex:async()=>2,getPage:async()=>({view:[0,0,612,1100],getViewport:()=>({height:1100,convertToViewportPoint:(x:number,y:number)=>[x,1100-y]})})};
+it('resolves named destinations and XYZ coordinates',async()=>{expect(await resolvePdfDestination(pdf,'chapter')).toEqual({page:3,top:450});});
+it('supports FitH destinations and rejects missing or invalid page targets',async()=>{expect(await resolvePdfDestination(pdf,[3,{name:'FitH'},900])).toEqual({page:4,top:200});await expect(resolvePdfDestination(pdf,null)).rejects.toThrow();await expect(resolvePdfDestination(pdf,[99,{name:'Fit'}])).rejects.toThrow();});

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "Embedded outline hierarchy and destination navigation",
+    "Read from selected PDF page",
+    "Direct page entry resets Play destination",
+    "Four layouts and continuous scroll page tracking",
+    "Lazy thumbnails navigate to pages",
+    "PDF comments and page navigation",
+    "Embedded attachment export preserves bytes",
+    "Bookmark search retains hierarchy"
+  ],
+  "errors": [],
+  "note": "Browser workflow tests; speech is simulated, not native Windows audio."
+}

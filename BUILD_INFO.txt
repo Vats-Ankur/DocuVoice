@@ -1,0 +1,39 @@
+DocuVoice 0.3.2 — unsigned Windows x64 development build
+Target: x86_64-pc-windows-gnu, release, custom-protocol.
+Changes: 177-model Piper catalogue and selected/all downloads; checksum-checked
+resumable file installation; larger centered playback; duplicate voice settings
+removed; persistent draggable sidebar; document Ctrl-wheel/pinch zoom.
+Validation: frontend build, 22 JS unit tests, 4 Python downloader tests, 5 control
+browser checks, 6 prior PDF navigation/voice checks, 5 production startup/catalogue
+checks. One real Piper model/config/model-card download verified. All-voice queue
+uses simulated native IPC in tests. No native Windows execution or audible test.
+Models are fetched on the user's PC and are not bundled. See UPGRADE_0.3.2.md.
+
+Narration flow patch: joined soft line wraps, speech whitespace normalization, one-clip
+lookahead, old progress/bookmark migration. 33 unit tests plus rendered PDF flow
+checks. See docs/NARRATION_FIX.md. Native Windows audible playback not tested.
+
+September 27, 2026 word recognition and reading assistant patch: bundled English
+lexicon; possessive and short uppercase headings; dictionary-aware wrapped-word
+repair; spoken compound boundaries; document-only/broader Ollama answer modes;
+persistent reference side panel. 49 JS unit tests and real PDF browser workflows
+passed, including five screen sizes. Native audio/Ollama replies simulated in
+browser tests; native Windows playback and real model responses not tested.
+See docs/READING_FIXES.md. CMUdict license included in licenses/CMUdict.txt.
+
+September 27, 2026 scrolling and margin narration patch: no wheel/scrollbar
+playback cancellation; separate explicit page navigation from passage following;
+manual scrolling temporarily suspends following; conservative PDF folio and
+running-title filtering; version-3 reading-position/bookmark migration.
+57 unit tests plus all-four-layout scrolling and earlier PDF/assistant regressions
+passed. See docs/SCROLLING_FIX.md. Native Windows audio not exercised.
+
+September 27, 2026 large-PDF patch: removed the fixed 500-page cap; PDF limit
+raised to 256 MiB; on-demand pages plus pausable background preparation; bounded
+text cache and virtual continuous layouts; stable page/offset narration and saved
+positions; paged thumbnails; bounded desktop file transfers and temporary-file
+cleanup. DOCX/TXT remain at 30 MiB. 69 unit tests, real 1,200-page and 31 MiB PDF
+browser scenarios, all-four-layout scrolling regressions, and production startup
+checks passed. Speech/IPC are simulated in browser tests. Windows executable
+cross-compiled; native Windows execution and audible output not exercised.
+See docs/LARGE_PDFS.md (source) or LARGE_PDFS.md (Windows package).

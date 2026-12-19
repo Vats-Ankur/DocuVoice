@@ -1,0 +1,12 @@
+{
+  "passed": [
+    "TXT import, simulated playback, sentence navigation, bookmark",
+    "Browser persistence across reload",
+    "Theme, voice dialog, preview does not change reading position",
+    "DOCX import and inline formatting",
+    "PDF import, text overlay, highlight rectangles, zoom, page navigation",
+    "Document search"
+  ],
+  "errors": [],
+  "note": "Browser UI only; speech engine simulated."
+}

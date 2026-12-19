@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "single: parent title and embedded PDF contents link navigate",
+    "continuous: parent title and embedded PDF contents link navigate",
+    "facing: parent title and embedded PDF contents link navigate",
+    "continuous-facing: parent title and embedded PDF contents link navigate",
+    "Independent expand arrow and child bookmark navigation",
+    "Quick voice dropdown and editable consistent sample preview"
+  ],
+  "errors": [],
+  "note": "Browser tests with simulated speech; Windows audio and original user PDF not tested."
+}

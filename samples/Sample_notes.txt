@@ -1,0 +1,7 @@
+Welcome to DocuVoice.
+
+Import a document and select a voice. Click any sentence to begin reading there.
+
+Dr. Patel studies API security. Version 2.5 improves the reading experience.
+
+Your original documents are never modified. Bookmarks and progress remain on this computer.

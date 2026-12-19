@@ -1,0 +1,15 @@
+# Privacy and security behavior
+
+Offline narration processes text locally. Imported document copies, filenames, bookmarks, and reading progress are stored in the user's app-data directory. This is not an encrypted document vault and is accessible to other suitably privileged processes. There is no analytics or telemetry implementation in DocuVoice; WebView2 and the operating system have their own update and diagnostic behavior.
+
+Cloud narration is optional and off at the native backend until the user enables it for the current session. Selecting OpenAI alone does not grant consent. Narration and voice previews send text to OpenAI and may incur API charges. The app does not send the original document file. Refer to the service's current data policies before using confidential documents. Stop prevents late audio playback but does not guarantee cancellation of provider processing or charges.
+
+Keys are supplied by the user and persisted through Windows Credential Manager. They are never stored in SQLite, browser storage, the source tree, or packaged binaries. Credential storage protects the secret at rest; it does not protect a compromised logged-in Windows account. The application does not implement a shared developer key or hosted billing proxy.
+
+HTML conversion uses a restrictive allowlist. DOCX links and external resources are not retained. PDF rendering uses the PDF.js display API, without executing document JavaScript or adding interactive PDF actions. The renderer's production CSP restricts scripts and native IPC access; cloud HTTP calls originate in Rust. All user document content remains untrusted input.
+
+PDF imports are limited to 256 MiB, with no fixed page-count cap. DOCX and TXT imports remain limited to 30 MiB. Large PDFs use progressive extraction, an estimated 32 MiB sentence cache, a small raw-text neighborhood cache, and visible-page rendering. File transfers over 8 MiB use validated 1 MiB chunks and atomically finalized local temporary files. Individual pages with over two million extracted characters are rejected during text preparation. DOCX archives are rejected if encrypted, ZIP64, over 5,000 entries, or over 80 MB declared expanded size. These checks reduce resource-exhaustion exposure but do not make the parsers a sandbox. Rendering and extraction should receive further fuzzing before a broad public release.
+
+The application only stores/reads/deletes managed file copies addressed by SHA-256 ids. No command exposes an arbitrary disk path, shell execution, or configurable remote URL. SQLite writes use bound parameters. Error messages do not include API response bodies or keys.
+
+Before public distribution: complete Windows acceptance testing, review dependency licenses and advisories, sign the binaries with an appropriate certificate, assess accessibility with a screen reader, and establish a secure update process. This test build includes no automatic updater. Do not disable endpoint protection or organization policy to run it.

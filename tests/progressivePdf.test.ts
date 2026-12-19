@@ -1,0 +1,15 @@
+import {describe,it,expect,vi} from 'vitest';
+import {ProgressivePdf,pdfPosition,positionPage} from '../src/lib/progressivePdf';
+function fixture(empty:number[]=[]) {
+ const calls:number[]=[];
+ const pdf:any={numPages:1200,getPage:vi.fn(async(n:number)=>({view:[0,0,612,792],rotate:0,getViewport:()=>({width:612,height:792}),cleanup:vi.fn(),getTextContent:async()=>{calls.push(n);return {items:empty.includes(n)?[]:[{str:`Body on page ${n}. Next idea.`,height:12,width:240,transform:[12,0,0,12,50,650],hasEOL:true},{str:String(n),height:10,width:30,transform:[10,0,0,10,50,20],hasEOL:true}]};}}))};
+ return {pdf,calls};
+}
+describe('progressive PDF preparation',()=>{
+ it('opens a distant page using only its small neighborhood and stable source positions',async()=>{const {pdf,calls}=fixture();const s=new ProgressivePdf(pdf);const parts=await s.ensurePage(1100);expect(calls).toEqual([1098,1099,1100,1101,1102]);expect(s.prepared).toBe(1);expect(parts.map(x=>x.text)).toEqual(['Body on page 1100.','Next idea.']);expect(positionPage(parts[1].id)).toBe(1100);await s.ensurePage(1);expect((await s.get(parts[1].id))?.text).toBe('Next idea.');s.dispose();});
+ it('deduplicates extraction and navigates across empty pages in either direction',async()=>{const {pdf,calls}=fixture([2]);const s=new ProgressivePdf(pdf);const [a,b]=await Promise.all([s.ensurePage(1),s.ensurePage(1)]);expect(a).toBe(b);expect(calls).toEqual([1,2,3]);const next=await s.adjacent(a.at(-1)!.id);expect(next?.page).toBe(3);expect((await s.adjacent(next!.id,-1))?.id).toBe(a.at(-1)!.id);expect((await s.get(pdfPosition(2)))?.page).toBe(3);s.dispose();});
+ it('evicts old text under cache pressure and reloads bookmarks with the same ID',async()=>{const {pdf}=fixture();const s=new ProgressivePdf(pdf,600);const old=(await s.ensurePage(1))[1];await s.ensurePage(1000);expect(s.pageSegments(1)).toHaveLength(0);expect(s.cached).toBe(1);expect((await s.get(old.id))?.text).toBe(old.text);s.dispose();});
+ it('keeps visible pages available during cache eviction',async()=>{const {pdf}=fixture();const s=new ProgressivePdf(pdf,900);await s.ensurePage(1);s.pinPages([1]);await s.ensurePage(2);await s.ensurePage(3);expect(s.pageSegments(1)).toHaveLength(2);expect(s.pageSegments(2)).toHaveLength(0);s.dispose();});
+ it('pauses background work while demand loading still works, and rejects after close',async()=>{const {pdf}=fixture();const s=new ProgressivePdf(pdf);s.start();s.pause();await new Promise(r=>setTimeout(r,60));expect(s.prepared).toBe(0);await s.ensurePage(800);expect(s.prepared).toBe(1);s.dispose();await expect(s.ensurePage(801)).rejects.toThrow('closed');});
+ it('rejects pending work without publishing results after the document closes',async()=>{const {pdf}=fixture();let release!:()=>void;const original=pdf.getPage;pdf.getPage=async(n:number)=>{await new Promise<void>(r=>release=r);return original(n);};const s=new ProgressivePdf(pdf);const result=s.ensurePage(1);s.dispose();release();await expect(result).rejects.toThrow('closed');expect(s.prepared).toBe(0);});
+});
