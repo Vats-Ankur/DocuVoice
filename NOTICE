@@ -1,0 +1,20 @@
+DocuVoice
+Copyright 2026 Ankur Vats and the DocuVoice contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+If you redistribute DocuVoice or a work based on it, you must keep this NOTICE
+file, keep the copyright and licence notices, and state the changes you made.
+
+"DocuVoice" and the DocuVoice logo identify the original project. The licence
+does not grant permission to use them for a modified version; see TRADEMARKS.md.
+
+DocuVoice includes third-party open-source software. Their licences and
+copyright notices are in THIRD_PARTY_NOTICES.md and, in full, in
+public/licenses/THIRD_PARTY_LICENSES.txt (shown in the app under
+Settings > About and licences).
+
+DocuVoice is an independent project. It is not affiliated with, sponsored by or
+endorsed by Microsoft, OpenAI, Ollama, the Piper / Open Home Foundation
+projects, Mozilla, IBM or any other third party whose software or services it
+can work with. Those names belong to their owners.

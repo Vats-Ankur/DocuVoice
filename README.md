@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-14A39A"></a>
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache--2.0-14A39A"></a>
   <img alt="Platform: Windows 10 and 11, x64" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(x64)-1D4E89">
-  <img alt="Version 0.3.3" src="https://img.shields.io/badge/version-0.3.3-0B1F33">
+  <img alt="Version 0.3.4" src="https://img.shields.io/badge/version-0.3.4-0B1F33">
   <img alt="Built with Tauri 2, Rust and React" src="https://img.shields.io/badge/built%20with-Tauri%202%20%C2%B7%20Rust%20%C2%B7%20React-5B6B7D">
 </p>
 
@@ -39,7 +39,8 @@ It highlights each sentence as it's spoken, remembers where you stopped, and can
 | | |
 |---|---|
 | **Read aloud** | Sentence-by-sentence narration with highlighting, pause and resume, speeds from 0.5× to 2×, and click-any-sentence-to-start |
-| **Formats** | PDF (up to 256 MB, no page limit), DOCX and TXT (up to 30 MB) |
+| **Formats** | PDF (up to 256 MB, no page limit), DOCX, Markdown and TXT (up to 30 MB). Markdown opens as a formatted preview. |
+| **Reads the content, not the clutter** | Page numbers, running headers and footers, and reference lists are left out of narration |
 | **PDF tools** | Single, continuous and facing page layouts; zoom; thumbnails; the PDF's own bookmarks, comments and attachments; clickable internal links |
 | **Library** | Imported documents, reading position and bookmarks are saved automatically |
 | **Search** | Find any sentence and jump straight to it |
@@ -62,7 +63,7 @@ A portable `DocuVoice-portable.exe` is also attached to each release. To check a
 
 ## Quick start
 
-1. Click **Open a document**, or drag a PDF, DOCX or TXT file onto the window. **Try a sample** opens a built-in example.
+1. Click **Open a document**, or drag a PDF, DOCX, Markdown or TXT file onto the window. **Try a sample** opens a built-in example.
 2. Press **Play** (or the <kbd>Space</kbd> bar). Click any sentence to start reading from there.
 3. Use <kbd>←</kbd> and <kbd>→</kbd> to move one sentence back or forward.
 4. Click the **bookmark** button in the player to save the current sentence.
@@ -177,16 +178,28 @@ Bug reports and pull requests are welcome. Please see [CONTRIBUTING.md](CONTRIBU
 
 ## License
 
-DocuVoice is released under the [MIT License](LICENSE): you may use, copy, modify and distribute it, including commercially, as long as the copyright and licence notice stay with it. It comes with no warranty.
+DocuVoice is free and open-source software under the [Apache License 2.0](LICENSE). Copyright 2026 Ankur Vats and the DocuVoice contributors.
+
+**You may** use it for any purpose, including commercially, and copy, modify and redistribute it, free of charge.
+
+**You must**, when you redistribute it or something built from it, keep the copyright, licence and [NOTICE](NOTICE) files and say what you changed. You may not present the original work as your own.
+
+**You may not** use the name "DocuVoice" or its logo for a modified version; see [TRADEMARKS.md](TRADEMARKS.md).
+
+**No warranty.** The software is provided "as is". The authors are not liable for damages arising from its use, to the extent the law allows (sections 7 and 8 of the licence).
+
+Versions up to 0.3.3 were published under the MIT License and remain available under it.
 
 Third-party components keep their own licences:
 
-- Bundled libraries (pdf.js, React, Tauri, DOMPurify, mammoth and others): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the `third-party/` folder
+- Bundled libraries (pdf.js, React, Tauri, DOMPurify, mammoth, marked and others): [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), with full texts in [THIRD_PARTY_LICENSES.txt](public/licenses/THIRD_PARTY_LICENSES.txt) and in the app under *Settings → About and licences*
 - English word list derived from CMUdict: [licenses/CMUdict.txt](licenses/CMUdict.txt)
 - Piper voice models are downloaded separately, and each has its own licence (shown in its model card)
 - OpenAI and Ollama are separate products with their own terms
 
 ## Release notes
+
+Licence and compliance review: [docs/LICENSE_COMPLIANCE.md](docs/LICENSE_COMPLIANCE.md).
 
 Full history: [CHANGELOG.md](CHANGELOG.md). Downloads: [Releases](https://github.com/Vats-Ankur/DocuVoice/releases).
 

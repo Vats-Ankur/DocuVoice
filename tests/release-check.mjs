@@ -32,7 +32,7 @@ try{
  assert.match(await broken.locator('#startup-details').innerText(),/module|load/i);
  passed.push('Missing application module displays visible diagnostic instead of blank root');await broken.close();
  const nojs=await setup({javaScriptEnabled:false});await nojs.goto('http://tauri.localhost/');
- assert.match(await nojs.locator('body').innerText(),/Starting DocuVoice 0.3.3/);
+ assert.match(await nojs.locator('body').innerText(),/Starting DocuVoice 0.3.4/);
  passed.push('Static startup screen is present even without JavaScript');await nojs.close();
  await writeFile('qa/release-check.json',JSON.stringify({passed,note:'Chromium emulation, not native WebView2 execution'},null,2));
  console.log(passed.join('\n'));

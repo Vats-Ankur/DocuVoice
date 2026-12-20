@@ -2,6 +2,21 @@
 
 All notable changes to DocuVoice. Versions before 0.3.3 were shared as ZIP files before this repository existed, so they have no tags or downloads here.
 
+## 0.3.4 (2026-12-19)
+
+### Added
+- **Markdown.** `.md` and `.markdown` files open as a formatted preview (headings, lists, tables, quotes, code blocks) and are narrated like any other document. Embedded HTML, links and images are removed.
+- **About and licences** in Settings, with the full third-party licence texts built into the app.
+
+### Changed
+- **PDF narration reads the content.** Two- and three-line running headers and footers, page numbers stacked against them, and reference lists (References, Bibliography, Works Cited) are now skipped. The reference-list rule can be turned off in Settings and does not apply to PDFs over 500 pages. Saved reading positions and bookmarks are carried over.
+- **Application icon** now matches the logo shown inside the app.
+- **Licence changed from MIT to Apache License 2.0**, with a NOTICE file and a name-and-logo policy. Earlier versions stay under MIT.
+- Text beside a nested list (a list item that has sub-items) is now narrated in DOCX and Markdown.
+
+### Fixed
+- The release build now produces `SHA256SUMS.txt`.
+
 ## 0.3.3 (2026-12-19)
 
 First release built and published from this repository.

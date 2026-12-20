@@ -68,6 +68,8 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Unit tests
         run: npm test
+      - name: Third-party licence inventory is current and has no copyleft-only dependency
+        run: python scripts/generate-notices.py --check
       - name: Frontend build
         run: npm run build
       - name: Rust tests
@@ -135,7 +137,10 @@ jobs:
           $out = New-Item -ItemType Directory -Force dist-release
           Copy-Item src-tauri/target/release/bundle/nsis/*.exe $out
           Copy-Item src-tauri/target/release/docuvoice.exe (Join-Path $out 'DocuVoice-portable.exe')
-          Get-ChildItem $out -File | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Format-Table -AutoSize Status, Path | Out-String | Write-Host }
+          Copy-Item LICENSE (Join-Path $out 'LICENSE.txt')
+          Copy-Item NOTICE (Join-Path $out 'NOTICE.txt')
+          Copy-Item public/licenses/THIRD_PARTY_LICENSES.txt $out
+          Get-ChildItem $out -File -Filter *.exe | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Format-Table -AutoSize Status, Path | Out-String | Write-Host }
           Push-Location $out
           Get-ChildItem -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content -Encoding ascii SHA256SUMS.txt
           Pop-Location

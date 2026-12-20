@@ -27,7 +27,7 @@ fn storage_set(key:String,value:String,state:State<AppState>)->Result<(),String>
 #[tauri::command]
 fn store_file(bytes:Vec<u8>,kind:String,state:State<AppState>)->Result<String,String>{
  if bytes.is_empty()||bytes.len()>30*1024*1024{return Err("File must contain between 1 byte and 30 MB".into());}
- match kind.as_str(){"pdf" if bytes.starts_with(b"%PDF-")=>(),"docx" if bytes.starts_with(b"PK")=>(),"txt"=>(),_=>return Err("File type does not match its contents".into())}
+ match kind.as_str(){"pdf" if bytes.starts_with(b"%PDF-")=>(),"docx" if bytes.starts_with(b"PK")=>(),"txt"|"md"=>(),_=>return Err("File type does not match its contents".into())}
  let id=format!("{:x}",Sha256::digest(&bytes));let path=state.files.join(&id);
  if !path.exists(){fs::write(path,bytes).map_err(err)?;}Ok(id)
 }

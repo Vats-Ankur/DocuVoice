@@ -7,6 +7,7 @@ import { X, Headphones, ShieldCheck, KeyRound } from 'lucide-react';
 import { desktop } from '../lib/storage';
 import { useUi } from '../lib/store';
 import type { Voice, Provider } from '../lib/types';
+import AboutLicences from './AboutLicences';
 interface Props { sampleText?:string;onRefresh:()=>void; voices:Voice[]; consent:boolean; onConsent:(v:boolean)=>Promise<void>; onClose:()=>void; onPreview:(text:string)=>void; }
 export default function VoiceSettings({sampleText,onRefresh,voices,consent,onConsent,onClose,onPreview}:Props){
  const [downloadBusy,setDownloadBusy]=useState(false);
@@ -29,10 +30,11 @@ export default function VoiceSettings({sampleText,onRefresh,voices,consent,onCon
  <label>OpenAI API key {saved&&<span className="saved">· Saved</span>}<input type="password" autoComplete="off" placeholder={saved?'Replace saved API key':'Paste your own API key'} value={key} onChange={e=>setKey(e.target.value)}/></label>
  <div className="button-row"><button className="secondary" disabled={busy||!key.trim()} onClick={()=>void save()}><KeyRound size={15}/> Save key</button>{saved&&<button className="text-button" onClick={()=>{void invoke('delete_api_key').then(()=>{setSaved(false);setMessage('API key removed.');}).catch(e=>setMessage(String(e)));}}>Remove key</button>}</div>
  </>}
- <label className="check"><input type="checkbox" checked={p.repairSpacing!==false} onChange={e=>setPreferences({repairSpacing:e.target.checked})}/> Repair words for narration</label><p className="fine-print">Repairs recognized English headings and words split across lines. Reads genuine hyphenated compounds as separate words and preserves known initialisms. Turn off for intentional spelling or technical text. Ligatures are expanded for speech.</p>{sampleText&&<details><summary>Narration text preview</summary><div className="speech-preview">{narrationText(sampleText,p.repairSpacing!==false)}</div></details>}
+ <label className="check"><input type="checkbox" checked={p.repairSpacing!==false} onChange={e=>setPreferences({repairSpacing:e.target.checked})}/> Repair words for narration</label><p className="fine-print">Repairs recognized English headings and words split across lines. Reads genuine hyphenated compounds as separate words and preserves known initialisms. Turn off for intentional spelling or technical text. Ligatures are expanded for speech.</p><label className="check"><input type="checkbox" checked={p.skipReferences!==false} onChange={e=>setPreferences({skipReferences:e.target.checked})}/> Skip reference lists in PDFs</label><p className="fine-print">Leaves out References, Bibliography and Works Cited sections. Page numbers and running headers and footers are always skipped. Applies the next time a document is opened; large PDFs (over 500 pages) keep their reference lists.</p>{sampleText&&<details><summary>Narration text preview</summary><div className="speech-preview">{narrationText(sampleText,p.repairSpacing!==false)}</div></details>}
  <label>Voice preview sample<textarea aria-label="Voice preview sample" rows={3} maxLength={500} value={previewText} onChange={e=>setPreviewText(e.target.value)}/></label><div className="button-row"><button className="text-button" onClick={()=>setPreviewText("Welcome to DocuVoice. Enjoy a clear, natural voice as you read and explore your next book.")}>Use sample line</button><button className="text-button" disabled={!sampleText} onClick={()=>setPreviewText((sampleText??'').slice(0,500))}>Use current sentence</button></div>
  {message&&<p className="hint" role="status">{message}</p>}
  <button className="primary full" disabled={!previewText.trim()||(p.provider==='openai'&&(!saved||!consent))||(p.provider==='piper'&&(!engineReady||!packs.some(v=>v.id===p.voice)))} onClick={()=>onPreview(previewText)}><Headphones size={17}/> Preview this voice</button>
  <p className="fine-print">Audio is cached only in memory for this session, up to 24 MB. Closing the app clears it. Sentence playback may have brief pauses.</p>
+ <AboutLicences/>
  </section></div>;
 }

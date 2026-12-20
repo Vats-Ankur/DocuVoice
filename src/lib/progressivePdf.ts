@@ -63,7 +63,7 @@ export class ProgressivePdf implements NarrationSource {
     const numbers=Array.from({length:5},(_,i)=>job.page+i-2).filter(n=>n>=1&&n<=this.pdf.numPages);
     const data:MarginPage[]=[];for(const n of numbers)data.push(await this.pageData(n));
     if(this.dead)throw new Error('Document closed.');
-    const at=numbers.indexOf(job.page),excluded=detectPdfMargins(data)[at];
+    const at=numbers.indexOf(job.page),excluded=detectPdfMargins(data,{skipReferences:false})[at];
     const segments=bodySegments(data[at],excluded,job.page,0).map(s=>({...s,id:pdfPosition(job.page,s.start)}));
     const cost=segments.reduce((n,s)=>n+s.text.length*2+160,0);
     while(this.used+cost>this.cacheBudget&&this.cache.size){const key=[...this.cache.keys()].find(k=>!this.pinned.has(k));if(key===undefined)break;this.used-=this.cache.get(key)!.cost;this.cache.delete(key);}

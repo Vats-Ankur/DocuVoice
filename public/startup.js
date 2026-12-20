@@ -7,7 +7,7 @@
     var details = document.getElementById('startup-details');
     if (!panel || !details) return;
     document.getElementById('startup-title').textContent = 'DocuVoice could not finish starting';
-    details.textContent = 'DocuVoice 0.3.3\n' + String(message) + '\n\nRuntime: ' + navigator.userAgent;
+    details.textContent = 'DocuVoice 0.3.4\n' + String(message) + '\n\nRuntime: ' + navigator.userAgent;
     document.getElementById('startup-help').hidden = false;
     clearTimeout(timer);
   }

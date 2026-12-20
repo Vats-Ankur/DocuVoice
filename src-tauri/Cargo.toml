@@ -1,6 +1,9 @@
 [package]
 name = "docuvoice"
-version = "0.3.3"
+version = "0.3.4"
+license = "Apache-2.0"
+authors = ["Ankur Vats and the DocuVoice contributors"]
+repository = "https://github.com/Vats-Ankur/DocuVoice"
 description = "Offline document reader with optional neural narration"
 edition = "2021"
 rust-version = "1.85"

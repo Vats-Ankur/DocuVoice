@@ -68,3 +68,20 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 /* Empty states use the interface font, not the reading serif */
 .sidebar-empty{font-family:inherit;font-size:13px;line-height:1.6}
+
+/* Markdown reading view */
+.file-badge.md{background:#E6F5F3;color:#0E7C75;border-color:#BFE6E2}
+[data-theme=dark] .file-badge.md{background:#163B39;color:#9FE0DA;border-color:#22524F}
+.prose pre{white-space:pre-wrap;overflow-wrap:anywhere;background:color-mix(in srgb,var(--text) 6%,transparent);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 1.35em;font:0.82em/1.55 'Cascadia Code','Cascadia Mono',Consolas,monospace}
+.prose code{font-family:'Cascadia Code','Cascadia Mono',Consolas,monospace;font-size:.88em;background:color-mix(in srgb,var(--text) 7%,transparent);border-radius:4px;padding:.08em .32em}
+.prose pre code{background:none;padding:0;font-size:1em}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.prose blockquote{margin:0 0 1.35em;padding:.1em 0 .1em 1em;border-left:3px solid #14A39A;opacity:.92}
+.prose th{border:1px solid var(--line);padding:8px;text-align:left;font-weight:600;background:color-mix(in srgb,var(--text) 5%,transparent)}
+.prose li>p{margin-bottom:.4em}
+.prose h1,.prose h2{line-height:1.25}
+
+/* About and licences */
+.about-licences{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.about-licences summary{cursor:pointer;font-size:12.5px;font-weight:600}
+.licence-text{max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.5 'Cascadia Mono',Consolas,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0 0;user-select:text}

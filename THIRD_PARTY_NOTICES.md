@@ -1,576 +1,379 @@
-# Third party dependency notices
+# Third-party notices
 
-Dependency licenses are listed below. Copies of available package license and notice files are included in this folder. The lockfiles identify exact versions. Microsoft Windows and WebView2 are separately licensed prerequisites.
+DocuVoice is built on open-source software. This file lists every component that is compiled into or shipped with the application, with its licence. The full licence texts are in [public/licenses/THIRD_PARTY_LICENSES.txt](public/licenses/THIRD_PARTY_LICENSES.txt), which is also included in the app (Settings → About and licences).
 
-- npm @asamuzakjp/css-color 3.2.0: MIT
-- npm lru-cache 10.4.3: ISC
-- npm @babel/code-frame 7.29.7: MIT
-- npm @babel/compat-data 7.29.7: MIT
-- npm @babel/core 7.29.7: MIT
-- npm @babel/generator 7.29.8: MIT
-- npm @babel/helper-compilation-targets 7.29.7: MIT
-- npm @babel/helper-globals 7.29.7: MIT
-- npm @babel/helper-module-imports 7.29.7: MIT
-- npm @babel/helper-module-transforms 7.29.7: MIT
-- npm @babel/helper-plugin-utils 7.29.7: MIT
-- npm @babel/helper-string-parser 7.29.7: MIT
-- npm @babel/helper-validator-identifier 7.29.7: MIT
-- npm @babel/helper-validator-option 7.29.7: MIT
-- npm @babel/helpers 7.29.7: MIT
-- npm @babel/parser 7.29.9: MIT
-- npm @babel/plugin-transform-react-jsx-self 7.29.7: MIT
-- npm @babel/plugin-transform-react-jsx-source 7.29.7: MIT
-- npm @babel/template 7.29.7: MIT
-- npm @babel/traverse 7.29.8: MIT
-- npm @babel/types 7.29.8: MIT
-- npm @csstools/color-helpers 5.1.0: MIT-0
-- npm @csstools/css-calc 2.1.4: MIT
-- npm @csstools/css-color-parser 3.1.0: MIT
-- npm @csstools/css-parser-algorithms 3.0.5: MIT
-- npm @csstools/css-tokenizer 3.0.4: MIT
-- npm @esbuild/linux-x64 0.25.12: MIT
-- npm @jridgewell/gen-mapping 0.3.13: MIT
-- npm @jridgewell/remapping 2.3.5: MIT
-- npm @jridgewell/resolve-uri 3.1.2: MIT
-- npm @jridgewell/sourcemap-codec 1.6.0: MIT
-- npm @jridgewell/trace-mapping 0.3.31: MIT
-- npm @napi-rs/canvas 1.0.9: MIT
-- npm @napi-rs/canvas-linux-x64-gnu 1.0.9: MIT
-- npm @napi-rs/canvas-linux-x64-musl 1.0.9: MIT
-- npm @napi-rs/lzma-linux-x64-gnu 1.5.1: MIT
-- npm @rolldown/pluginutils 1.0.0-beta.27: MIT
-- npm @rollup/rollup-linux-x64-gnu 4.63.5: MIT
-- npm @rollup/rollup-linux-x64-musl 4.63.5: MIT
-- npm @tauri-apps/api 2.11.1: Apache-2.0 OR MIT
-- npm @tauri-apps/cli 2.11.5: Apache-2.0 OR MIT
-- npm @tauri-apps/cli-linux-x64-gnu 2.11.5: Apache-2.0 OR MIT
-- npm @tauri-apps/cli-linux-x64-musl 2.11.5: Apache-2.0 OR MIT
-- npm @types/babel__core 7.20.5: MIT
-- npm @types/babel__generator 7.27.0: MIT
-- npm @types/babel__template 7.4.4: MIT
-- npm @types/babel__traverse 7.28.0: MIT
-- npm @types/chai 5.2.3: MIT
-- npm @types/deep-eql 4.0.2: MIT
-- npm @types/estree 1.0.9: MIT
-- npm @types/react 19.3.0: MIT
-- npm @types/react-dom 19.3.0: MIT
-- npm @types/trusted-types 2.0.7: MIT
-- npm @vitejs/plugin-react 4.7.0: MIT
-- npm @vitest/expect 3.2.7: MIT
-- npm @vitest/mocker 3.2.7: MIT
-- npm @vitest/pretty-format 3.2.7: MIT
-- npm @vitest/runner 3.2.7: MIT
-- npm @vitest/snapshot 3.2.7: MIT
-- npm @vitest/spy 3.2.7: MIT
-- npm @vitest/utils 3.2.7: MIT
-- npm @xmldom/xmldom 0.8.15: MIT
-- npm agent-base 7.1.4: MIT
-- npm argparse 1.0.10: MIT
-- npm assertion-error 2.0.1: MIT
-- npm base64-js 1.5.1: MIT
-- npm baseline-browser-mapping 2.11.26: Apache-2.0
-- npm bluebird 3.4.7: MIT
-- npm browserslist 4.29.1: MIT
-- npm cac 6.7.14: MIT
-- npm caniuse-lite 1.0.30001812: CC-BY-4.0
-- npm chai 5.3.3: MIT
-- npm check-error 2.1.3: MIT
-- npm convert-source-map 2.0.0: MIT
-- npm core-util-is 1.0.3: MIT
-- npm cssstyle 4.6.0: MIT
-- npm csstype 3.2.3: MIT
-- npm data-urls 5.0.0: MIT
-- npm debug 4.4.3: MIT
-- npm decimal.js 10.6.0: MIT
-- npm deep-eql 5.0.2: MIT
-- npm dingbat-to-unicode 1.0.2: BSD-2-Clause
-- npm dompurify 3.4.16: (MPL-2.0 OR Apache-2.0)
-- npm duck 0.1.12: BSD
-- npm electron-to-chromium 1.5.438: ISC
-- npm entities 6.0.1: BSD-2-Clause
-- npm es-module-lexer 1.7.0: MIT
-- npm esbuild 0.25.12: MIT
-- npm escalade 3.2.0: MIT
-- npm estree-walker 3.0.3: MIT
-- npm expect-type 1.4.0: Apache-2.0
-- npm fdir 6.5.0: MIT
-- npm gensync 1.0.0-beta.2: MIT
-- npm html-encoding-sniffer 4.0.0: MIT
-- npm http-proxy-agent 7.0.2: MIT
-- npm https-proxy-agent 7.0.6: MIT
-- npm iconv-lite 0.6.3: MIT
-- npm immediate 3.0.6: MIT
-- npm inherits 2.0.4: ISC
-- npm is-potential-custom-element-name 1.0.1: MIT
-- npm isarray 1.0.0: MIT
-- npm js-tokens 4.0.0: MIT
-- npm jsdom 26.1.0: MIT
-- npm jsesc 3.1.0: MIT
-- npm json5 2.2.3: MIT
-- npm jszip 3.10.2: (MIT OR GPL-3.0-or-later)
-- npm lie 3.3.0: MIT
-- npm lop 0.4.2: BSD-2-Clause
-- npm loupe 3.2.1: MIT
-- npm lru-cache 5.1.1: ISC
-- npm lucide-react 0.468.0: ISC
-- npm magic-string 0.30.21: MIT
-- npm mammoth 1.12.3: BSD-2-Clause
-- npm ms 2.1.3: MIT
-- npm nanoid 3.3.19: MIT
-- npm node-releases 2.0.57: MIT
-- npm nwsapi 2.2.28: MIT
-- npm option 0.2.4: BSD-2-Clause
-- npm pako 1.0.11: (MIT AND Zlib)
-- npm parse5 7.3.0: MIT
-- npm path-is-absolute 1.0.1: MIT
-- npm pathe 2.0.3: MIT
-- npm pathval 2.0.1: MIT
-- npm pdfjs-dist 6.3.289: Apache-2.0
-- npm picocolors 1.1.1: ISC
-- npm picomatch 4.0.7: MIT
-- npm playwright 1.63.0: Apache-2.0
-- npm playwright-core 1.63.0: Apache-2.0
-- npm postcss 8.5.28: MIT
-- npm process-nextick-args 2.0.1: MIT
-- npm punycode 2.3.1: MIT
-- npm react 19.3.0: MIT
-- npm react-dom 19.3.0: MIT
-- npm react-refresh 0.17.0: MIT
-- npm readable-stream 2.3.8: MIT
-- npm rollup 4.63.5: MIT
-- npm rrweb-cssom 0.8.0: MIT
-- npm safe-buffer 5.1.2: MIT
-- npm safer-buffer 2.1.2: MIT
-- npm saxes 6.0.0: ISC
-- npm scheduler 0.28.0: MIT
-- npm semver 6.3.1: ISC
-- npm setimmediate 1.0.5: MIT
-- npm siginfo 2.0.0: ISC
-- npm source-map-js 1.2.1: BSD-3-Clause
-- npm sprintf-js 1.0.3: BSD-3-Clause
-- npm stackback 0.0.2: MIT
-- npm std-env 3.10.0: MIT
-- npm string_decoder 1.1.1: MIT
-- npm strip-literal 3.1.0: MIT
-- npm js-tokens 9.0.1: MIT
-- npm symbol-tree 3.2.4: MIT
-- npm tinybench 2.9.0: MIT
-- npm tinyexec 0.3.2: MIT
-- npm tinyglobby 0.2.17: MIT
-- npm tinypool 1.1.1: MIT
-- npm tinyrainbow 2.0.0: MIT
-- npm tinyspy 4.0.6: MIT
-- npm tldts 6.1.86: MIT
-- npm tldts-core 6.1.86: MIT
-- npm tough-cookie 5.1.2: BSD-3-Clause
-- npm tr46 5.1.1: MIT
-- npm typescript 5.9.3: Apache-2.0
-- npm underscore 1.13.8: MIT
-- npm update-browserslist-db 1.3.3: MIT
-- npm util-deprecate 1.0.2: MIT
-- npm vite 6.4.3: MIT
-- npm vite-node 3.2.4: MIT
-- npm vitest 3.2.7: MIT
-- npm w3c-xmlserializer 5.0.0: MIT
-- npm webidl-conversions 7.0.0: BSD-2-Clause
-- npm whatwg-encoding 3.1.1: MIT
-- npm whatwg-mimetype 4.0.0: MIT
-- npm whatwg-url 14.2.0: MIT
-- npm why-is-node-running 2.3.0: MIT
-- npm ws 8.21.3: MIT
-- npm xml-name-validator 5.0.0: Apache-2.0
-- npm xmlbuilder 10.1.1: MIT
-- npm xmlchars 2.2.0: MIT
-- npm yallist 3.1.1: ISC
-- npm zustand 5.0.15: MIT
-- Rust adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
-- Rust aho-corasick 1.1.5: Unlicense OR MIT
-- Rust alloc-no-stdlib 2.0.4: BSD-3-Clause
-- Rust alloc-stdlib 0.2.4: BSD-3-Clause
-- Rust anyhow 1.0.104: MIT OR Apache-2.0
-- Rust atk 0.18.2: MIT
-- Rust atk-sys 0.18.2: MIT
-- Rust atomic-waker 1.1.2: Apache-2.0 OR MIT
-- Rust autocfg 1.5.1: Apache-2.0 OR MIT
-- Rust base64 0.22.1: MIT OR Apache-2.0
-- Rust base64 0.23.1: MIT OR Apache-2.0
-- Rust bit-set 0.8.0: Apache-2.0 OR MIT
-- Rust bit-vec 0.8.0: Apache-2.0 OR MIT
-- Rust bitflags 1.3.2: MIT/Apache-2.0
-- Rust bitflags 2.13.2: MIT OR Apache-2.0
-- Rust block-buffer 0.10.4: MIT OR Apache-2.0
-- Rust brotli 8.0.4: BSD-3-Clause AND MIT
-- Rust brotli-decompressor 5.0.3: BSD-3-Clause/MIT
-- Rust bs58 0.5.1: MIT/Apache-2.0
-- Rust byteorder 1.5.0: Unlicense OR MIT
-- Rust bytes 1.12.1: MIT
-- Rust cairo-rs 0.18.5: MIT
-- Rust cairo-sys-rs 0.18.2: MIT
-- Rust camino 1.2.6: MIT OR Apache-2.0
-- Rust cargo-platform 0.1.9: MIT OR Apache-2.0
-- Rust cargo_metadata 0.19.2: MIT
-- Rust cargo_toml 0.22.3: Apache-2.0 OR MIT
-- Rust cc 1.4.7: MIT OR Apache-2.0
-- Rust cfb 0.7.3: MIT
-- Rust cfg-expr 0.15.8: MIT OR Apache-2.0
-- Rust cfg-if 1.0.5: MIT OR Apache-2.0
-- Rust cfg_aliases 0.2.2: MIT
-- Rust chacha20 0.10.2: MIT OR Apache-2.0
-- Rust chrono 0.4.45: MIT OR Apache-2.0
-- Rust cookie 0.18.2: MIT OR Apache-2.0
-- Rust cpufeatures 0.2.17: MIT OR Apache-2.0
-- Rust cpufeatures 0.3.1: MIT OR Apache-2.0
-- Rust crc32fast 1.5.2: MIT OR Apache-2.0
-- Rust crossbeam-channel 0.5.17: MIT OR Apache-2.0
-- Rust crossbeam-utils 0.8.23: MIT OR Apache-2.0
-- Rust crypto-common 0.1.7: MIT OR Apache-2.0
-- Rust cssparser 0.36.0: MPL-2.0
-- Rust cssparser-macros 0.6.1: MPL-2.0
-- Rust ctor 0.8.0: Apache-2.0 OR MIT
-- Rust ctor-proc-macro 0.0.7: Apache-2.0 OR MIT
-- Rust darling 0.24.1: MIT
-- Rust darling_core 0.24.1: MIT
-- Rust darling_macro 0.24.1: MIT
-- Rust dbus 0.9.12: Apache-2.0/MIT
-- Rust defmt 1.1.1: MIT OR Apache-2.0
-- Rust defmt-macros 1.1.1: MIT OR Apache-2.0
-- Rust defmt-parser 1.0.0: MIT OR Apache-2.0
-- Rust deranged 0.5.8: MIT OR Apache-2.0
-- Rust derive_more 2.1.1: MIT
-- Rust derive_more-impl 2.1.1: MIT
-- Rust digest 0.10.7: MIT OR Apache-2.0
-- Rust dirs 6.0.0: MIT OR Apache-2.0
-- Rust dirs-sys 0.5.0: MIT OR Apache-2.0
-- Rust displaydoc 0.2.7: MIT OR Apache-2.0
-- Rust dlopen2 0.8.2: MIT
-- Rust dlopen2_derive 0.4.3: MIT
-- Rust dom_query 0.27.0: MIT
-- Rust dpi 0.1.2: Apache-2.0 AND MIT
-- Rust dtoa 1.0.11: MIT OR Apache-2.0
-- Rust dtoa-short 0.3.5: MPL-2.0
-- Rust dtor 0.3.0: Apache-2.0 OR MIT
-- Rust dtor-proc-macro 0.0.6: Apache-2.0 OR MIT
-- Rust dunce 1.0.5: CC0-1.0 OR MIT-0 OR Apache-2.0
-- Rust dyn-clone 1.0.20: MIT OR Apache-2.0
-- Rust embed-resource 3.0.11: MIT
-- Rust equivalent 1.0.2: Apache-2.0 OR MIT
-- Rust erased-serde 0.4.10: MIT OR Apache-2.0
-- Rust fallible-iterator 0.3.0: MIT/Apache-2.0
-- Rust fallible-streaming-iterator 0.1.9: MIT/Apache-2.0
-- Rust fastrand 2.5.0: Apache-2.0 OR MIT
-- Rust fdeflate 0.3.7: MIT OR Apache-2.0
-- Rust field-offset 0.3.6: MIT OR Apache-2.0
-- Rust find-msvc-tools 0.1.13: MIT OR Apache-2.0
-- Rust flate2 1.1.10: MIT OR Apache-2.0
-- Rust fnv 1.0.7: Apache-2.0 / MIT
-- Rust foldhash 0.1.5: Zlib
-- Rust foldhash 0.2.0: Zlib
-- Rust form_urlencoded 1.2.2: MIT OR Apache-2.0
-- Rust futures-channel 0.3.34: MIT OR Apache-2.0
-- Rust futures-core 0.3.34: MIT OR Apache-2.0
-- Rust futures-executor 0.3.34: MIT OR Apache-2.0
-- Rust futures-io 0.3.34: MIT OR Apache-2.0
-- Rust futures-macro 0.3.34: MIT OR Apache-2.0
-- Rust futures-sink 0.3.34: MIT OR Apache-2.0
-- Rust futures-task 0.3.34: MIT OR Apache-2.0
-- Rust futures-util 0.3.34: MIT OR Apache-2.0
-- Rust gdk 0.18.2: MIT
-- Rust gdk-pixbuf 0.18.5: MIT
-- Rust gdk-pixbuf-sys 0.18.0: MIT
-- Rust gdk-sys 0.18.2: MIT
-- Rust gdkwayland-sys 0.18.2: MIT
-- Rust gdkx11 0.18.2: MIT
-- Rust gdkx11-sys 0.18.2: MIT
-- Rust generic-array 0.14.7: MIT
-- Rust getrandom 0.2.17: MIT OR Apache-2.0
-- Rust getrandom 0.3.4: MIT OR Apache-2.0
-- Rust getrandom 0.4.3: MIT OR Apache-2.0
-- Rust gio 0.18.4: MIT
-- Rust gio-sys 0.18.1: MIT
-- Rust glib 0.18.5: MIT
-- Rust glib-macros 0.18.5: MIT
-- Rust glib-sys 0.18.1: MIT
-- Rust glob 0.3.4: MIT OR Apache-2.0
-- Rust gobject-sys 0.18.0: MIT
-- Rust gtk 0.18.2: MIT
-- Rust gtk-sys 0.18.2: MIT
-- Rust gtk3-macros 0.18.2: MIT
-- Rust hashbrown 0.12.3: MIT OR Apache-2.0
-- Rust hashbrown 0.15.5: MIT OR Apache-2.0
-- Rust hashbrown 0.17.1: MIT OR Apache-2.0
-- Rust hashlink 0.10.0: MIT OR Apache-2.0
-- Rust heck 0.4.1: MIT OR Apache-2.0
-- Rust heck 0.5.0: MIT OR Apache-2.0
-- Rust hex 0.4.3: MIT OR Apache-2.0
-- Rust html5ever 0.38.0: MIT OR Apache-2.0
-- Rust http 1.5.0: MIT OR Apache-2.0
-- Rust http-body 1.1.0: MIT
-- Rust http-body-util 0.1.5: MIT
-- Rust httparse 1.10.1: MIT OR Apache-2.0
-- Rust hyper 1.11.1: MIT
-- Rust hyper-rustls 0.27.10: Apache-2.0 OR ISC OR MIT
-- Rust hyper-util 0.1.21: MIT
-- Rust iana-time-zone 0.1.65: MIT OR Apache-2.0
-- Rust ico 0.5.0: MIT
-- Rust icu_collections 2.3.0: Unicode-3.0
-- Rust icu_locale_core 2.3.0: Unicode-3.0
-- Rust icu_normalizer 2.3.0: Unicode-3.0
-- Rust icu_normalizer_data 2.3.0: Unicode-3.0
-- Rust icu_properties 2.3.0: Unicode-3.0
-- Rust icu_properties_data 2.3.0: Unicode-3.0
-- Rust icu_provider 2.3.1: Unicode-3.0
-- Rust ident_case 1.0.1: MIT/Apache-2.0
-- Rust idna 1.1.0: MIT OR Apache-2.0
-- Rust idna_adapter 1.2.2: Apache-2.0 OR MIT
-- Rust indexmap 1.9.3: Apache-2.0 OR MIT
-- Rust indexmap 2.14.2: Apache-2.0 OR MIT
-- Rust infer 0.19.0: MIT
-- Rust ipnet 2.12.2: MIT OR Apache-2.0
-- Rust itoa 1.0.18: MIT OR Apache-2.0
-- Rust javascriptcore-rs 1.1.2: MIT
-- Rust javascriptcore-rs-sys 1.1.1: MIT
-- Rust jiff 0.2.37: Unlicense OR MIT
-- Rust jiff-core 0.1.1: Unlicense OR MIT
-- Rust jiff-tzdb 0.1.8: Unlicense OR MIT
-- Rust jiff-tzdb-platform 0.1.3: Unlicense OR MIT
-- Rust json-patch 3.0.1: MIT/Apache-2.0
-- Rust jsonptr 0.6.3: MIT OR Apache-2.0
-- Rust keyboard-types 0.7.0: MIT OR Apache-2.0
-- Rust keyring 3.6.3: MIT OR Apache-2.0
-- Rust libappindicator 0.9.0: Apache-2.0 OR MIT
-- Rust libappindicator-sys 0.9.0: Apache-2.0 OR MIT
-- Rust libc 0.2.189: MIT OR Apache-2.0
-- Rust libdbus-sys 0.2.7: Apache-2.0/MIT
-- Rust libloading 0.7.4: ISC
-- Rust libsqlite3-sys 0.35.0: MIT
-- Rust litemap 0.8.3: Unicode-3.0
-- Rust lock_api 0.4.14: MIT OR Apache-2.0
-- Rust log 0.4.34: MIT OR Apache-2.0
-- Rust lru-slab 0.1.3: MIT OR Apache-2.0 OR Zlib
-- Rust markup5ever 0.38.0: MIT OR Apache-2.0
-- Rust memchr 2.8.3: Unlicense OR MIT
-- Rust memoffset 0.9.1: MIT
-- Rust mime 0.3.17: MIT OR Apache-2.0
-- Rust miniz_oxide 0.8.9: MIT OR Zlib OR Apache-2.0
-- Rust miniz_oxide 0.9.1: MIT OR Zlib OR Apache-2.0
-- Rust mio 1.2.3: MIT
-- Rust muda 0.19.3: Apache-2.0 OR MIT
-- Rust new_debug_unreachable 1.0.6: MIT
-- Rust num-conv 0.2.2: MIT OR Apache-2.0
-- Rust num-traits 0.2.19: MIT OR Apache-2.0
-- Rust once_cell 1.21.4: MIT OR Apache-2.0
-- Rust option-ext 0.2.0: MPL-2.0
-- Rust pango 0.18.3: MIT
-- Rust pango-sys 0.18.0: MIT
-- Rust parking_lot 0.12.5: MIT OR Apache-2.0
-- Rust parking_lot_core 0.9.12: MIT OR Apache-2.0
-- Rust percent-encoding 2.3.2: MIT OR Apache-2.0
-- Rust phf 0.13.1: MIT
-- Rust phf_codegen 0.13.1: MIT
-- Rust phf_generator 0.13.1: MIT
-- Rust phf_macros 0.13.1: MIT
-- Rust phf_shared 0.13.1: MIT
-- Rust pin-project-lite 0.2.17: Apache-2.0 OR MIT
-- Rust pkg-config 0.3.34: MIT OR Apache-2.0
-- Rust plist 1.10.1: MIT
-- Rust png 0.17.16: MIT OR Apache-2.0
-- Rust png 0.18.1: MIT OR Apache-2.0
-- Rust portable-atomic 1.15.0: Apache-2.0 OR MIT
-- Rust potential_utf 0.1.6: Unicode-3.0
-- Rust powerfmt 0.2.0: MIT OR Apache-2.0
-- Rust precomputed-hash 0.1.1: MIT
-- Rust proc-macro-crate 1.3.1: MIT OR Apache-2.0
-- Rust proc-macro-crate 2.0.2: MIT OR Apache-2.0
-- Rust proc-macro-error 1.0.4: MIT OR Apache-2.0
-- Rust proc-macro-error-attr 1.0.4: MIT OR Apache-2.0
-- Rust proc-macro2 1.0.107: MIT OR Apache-2.0
-- Rust quick-xml 0.42.0: MIT
-- Rust quinn 0.11.12: MIT OR Apache-2.0
-- Rust quinn-proto 0.11.18: MIT OR Apache-2.0
-- Rust quinn-udp 0.5.15: MIT OR Apache-2.0
-- Rust quote 1.0.47: MIT OR Apache-2.0
-- Rust rand 0.10.3: MIT OR Apache-2.0
-- Rust rand_core 0.10.1: MIT OR Apache-2.0
-- Rust rand_pcg 0.10.2: MIT OR Apache-2.0
-- Rust raw-window-handle 0.6.2: MIT OR Apache-2.0 OR Zlib
-- Rust ref-cast 1.0.27: MIT OR Apache-2.0
-- Rust ref-cast-impl 1.0.27: MIT OR Apache-2.0
-- Rust regex 1.13.1: MIT OR Apache-2.0
-- Rust regex-automata 0.4.18: MIT OR Apache-2.0
-- Rust regex-syntax 0.8.11: MIT OR Apache-2.0
-- Rust reqwest 0.12.28: MIT OR Apache-2.0
-- Rust ring 0.17.14: Apache-2.0 AND ISC
-- Rust rusqlite 0.37.0: MIT
-- Rust rustc-hash 2.1.3: Apache-2.0 OR MIT
-- Rust rustc_version 0.4.1: MIT OR Apache-2.0
-- Rust rustls 0.23.45: Apache-2.0 OR ISC OR MIT
-- Rust rustls-pki-types 1.15.1: MIT OR Apache-2.0
-- Rust rustls-webpki 0.103.15: ISC
-- Rust ryu 1.0.23: Apache-2.0 OR BSL-1.0
-- Rust same-file 1.0.6: Unlicense/MIT
-- Rust schemars 0.8.22: MIT
-- Rust schemars 0.9.0: MIT
-- Rust schemars 1.2.2: MIT
-- Rust schemars_derive 0.8.22: MIT
-- Rust scopeguard 1.2.0: MIT OR Apache-2.0
-- Rust selectors 0.36.1: MPL-2.0
-- Rust semver 1.0.28: MIT OR Apache-2.0
-- Rust serde 1.0.229: MIT OR Apache-2.0
-- Rust serde-untagged 0.1.9: MIT OR Apache-2.0
-- Rust serde_core 1.0.229: MIT OR Apache-2.0
-- Rust serde_derive 1.0.229: MIT OR Apache-2.0
-- Rust serde_derive_internals 0.29.1: MIT OR Apache-2.0
-- Rust serde_json 1.0.151: MIT OR Apache-2.0
-- Rust serde_repr 0.1.21: MIT OR Apache-2.0
-- Rust serde_spanned 0.6.9: MIT OR Apache-2.0
-- Rust serde_spanned 1.1.1: MIT OR Apache-2.0
-- Rust serde_urlencoded 0.7.1: MIT/Apache-2.0
-- Rust serde_with 3.23.0: MIT OR Apache-2.0
-- Rust serde_with_macros 3.23.0: MIT OR Apache-2.0
-- Rust serialize-to-javascript 0.1.2: MIT OR Apache-2.0
-- Rust serialize-to-javascript-impl 0.1.2: MIT OR Apache-2.0
-- Rust servo_arc 0.4.3: MIT OR Apache-2.0
-- Rust sha2 0.10.9: MIT OR Apache-2.0
-- Rust shlex 2.0.1: MIT OR Apache-2.0
-- Rust simd-adler32 0.3.10: MIT
-- Rust siphasher 1.0.3: MIT/Apache-2.0
-- Rust slab 0.4.12: MIT
-- Rust smallvec 1.16.1: MIT OR Apache-2.0
-- Rust socket2 0.6.5: MIT OR Apache-2.0
-- Rust softbuffer 0.4.8: MIT OR Apache-2.0
-- Rust soup3 0.5.0: MIT
-- Rust soup3-sys 0.5.0: MIT
-- Rust stable_deref_trait 1.2.1: MIT OR Apache-2.0
-- Rust string_cache 0.9.0: MIT OR Apache-2.0
-- Rust string_cache_codegen 0.6.1: MIT OR Apache-2.0
-- Rust strsim 0.11.1: MIT
-- Rust subtle 2.6.1: BSD-3-Clause
-- Rust syn 1.0.109: MIT OR Apache-2.0
-- Rust syn 2.0.119: MIT OR Apache-2.0
-- Rust syn 3.0.6: MIT OR Apache-2.0
-- Rust sync_wrapper 1.0.2: Apache-2.0
-- Rust synstructure 0.14.0: MIT
-- Rust system-deps 6.2.2: MIT OR Apache-2.0
-- Rust tao 0.35.3: Apache-2.0
-- Rust target-lexicon 0.12.16: Apache-2.0 WITH LLVM-exception
-- Rust tauri 2.11.6: Apache-2.0 OR MIT
-- Rust tauri-build 2.6.3: Apache-2.0 OR MIT
-- Rust tauri-codegen 2.6.3: Apache-2.0 OR MIT
-- Rust tauri-macros 2.6.3: Apache-2.0 OR MIT
-- Rust tauri-runtime 2.11.3: Apache-2.0 OR MIT
-- Rust tauri-runtime-wry 2.11.4: Apache-2.0 OR MIT
-- Rust tauri-utils 2.9.3: Apache-2.0 OR MIT
-- Rust tauri-winres 0.3.6: MIT
-- Rust tendril 0.5.1: MIT OR Apache-2.0
-- Rust thiserror 1.0.69: MIT OR Apache-2.0
-- Rust thiserror 2.0.21: MIT OR Apache-2.0
-- Rust thiserror-impl 1.0.69: MIT OR Apache-2.0
-- Rust thiserror-impl 2.0.21: MIT OR Apache-2.0
-- Rust time 0.3.55: MIT OR Apache-2.0
-- Rust time-core 0.1.9: MIT OR Apache-2.0
-- Rust time-macros 0.2.32: MIT OR Apache-2.0
-- Rust tinystr 0.8.4: Unicode-3.0
-- Rust tinyvec 1.13.3: Zlib OR Apache-2.0 OR MIT
-- Rust tokio 1.53.1: MIT
-- Rust tokio-rustls 0.26.5: MIT OR Apache-2.0
-- Rust toml 0.8.2: MIT OR Apache-2.0
-- Rust toml 0.9.12+spec-1.1.0: MIT OR Apache-2.0
-- Rust toml 1.1.6+spec-1.1.0: MIT OR Apache-2.0
-- Rust toml_datetime 0.6.3: MIT OR Apache-2.0
-- Rust toml_datetime 0.7.5+spec-1.1.0: MIT OR Apache-2.0
-- Rust toml_datetime 1.1.1+spec-1.1.0: MIT OR Apache-2.0
-- Rust toml_edit 0.19.15: MIT OR Apache-2.0
-- Rust toml_edit 0.20.2: MIT OR Apache-2.0
-- Rust toml_parser 1.1.3+spec-1.1.0: MIT OR Apache-2.0
-- Rust toml_writer 1.1.2+spec-1.1.0: MIT OR Apache-2.0
-- Rust tower 0.5.3: MIT
-- Rust tower-http 0.6.11: MIT
-- Rust tower-layer 0.3.3: MIT
-- Rust tower-service 0.3.3: MIT
-- Rust tracing 0.1.44: MIT
-- Rust tracing-core 0.1.36: MIT
-- Rust tray-icon 0.24.2: MIT OR Apache-2.0
-- Rust try-lock 0.2.5: MIT
-- Rust typeid 1.0.3: MIT OR Apache-2.0
-- Rust typenum 1.20.1: MIT OR Apache-2.0
-- Rust unic-char-property 0.9.0: MIT/Apache-2.0
-- Rust unic-char-range 0.9.0: MIT/Apache-2.0
-- Rust unic-common 0.9.0: MIT/Apache-2.0
-- Rust unic-ucd-ident 0.9.0: MIT/Apache-2.0
-- Rust unic-ucd-version 0.9.0: MIT/Apache-2.0
-- Rust unicode-ident 1.0.26: (MIT OR Apache-2.0) AND Unicode-3.0
-- Rust unicode-segmentation 1.13.3: MIT OR Apache-2.0
-- Rust untrusted 0.9.0: ISC
-- Rust url 2.5.8: MIT OR Apache-2.0
-- Rust urlpattern 0.3.0: MIT
-- Rust utf8_iter 1.0.4: Apache-2.0 OR MIT
-- Rust uuid 1.26.1: Apache-2.0 OR MIT
-- Rust vcpkg 0.2.15: MIT/Apache-2.0
-- Rust version-compare 0.2.1: MIT
-- Rust version_check 0.9.5: MIT/Apache-2.0
-- Rust vswhom 0.1.0: MIT
-- Rust vswhom-sys 0.1.3: MIT
-- Rust walkdir 2.5.0: Unlicense/MIT
-- Rust want 0.3.1: MIT
-- Rust web-time 1.1.0: MIT OR Apache-2.0
-- Rust web_atoms 0.2.6: MIT OR Apache-2.0
-- Rust webkit2gtk 2.0.2: MIT
-- Rust webkit2gtk-sys 2.0.2: MIT
-- Rust webpki-roots 1.0.9: CDLA-Permissive-2.0
-- Rust webview2-com 0.38.2: MIT
-- Rust webview2-com-macros 0.8.1: MIT
-- Rust webview2-com-sys 0.38.2: MIT
-- Rust winapi 0.3.9: MIT/Apache-2.0
-- Rust winapi-util 0.1.11: Unlicense OR MIT
-- Rust window-vibrancy 0.6.0: Apache-2.0 OR MIT
-- Rust windows 0.61.3: MIT OR Apache-2.0
-- Rust windows-collections 0.2.0: MIT OR Apache-2.0
-- Rust windows-core 0.61.2: MIT OR Apache-2.0
-- Rust windows-core 0.62.2: MIT OR Apache-2.0
-- Rust windows-future 0.2.1: MIT OR Apache-2.0
-- Rust windows-implement 0.60.2: MIT OR Apache-2.0
-- Rust windows-interface 0.59.3: MIT OR Apache-2.0
-- Rust windows-link 0.1.3: MIT OR Apache-2.0
-- Rust windows-link 0.2.1: MIT OR Apache-2.0
-- Rust windows-numerics 0.2.0: MIT OR Apache-2.0
-- Rust windows-result 0.3.4: MIT OR Apache-2.0
-- Rust windows-result 0.4.1: MIT OR Apache-2.0
-- Rust windows-strings 0.4.2: MIT OR Apache-2.0
-- Rust windows-strings 0.5.1: MIT OR Apache-2.0
-- Rust windows-sys 0.59.0: MIT OR Apache-2.0
-- Rust windows-sys 0.60.2: MIT OR Apache-2.0
-- Rust windows-sys 0.61.2: MIT OR Apache-2.0
-- Rust windows-targets 0.52.6: MIT OR Apache-2.0
-- Rust windows-targets 0.53.5: MIT OR Apache-2.0
-- Rust windows-threading 0.1.0: MIT OR Apache-2.0
-- Rust windows-version 0.1.7: MIT OR Apache-2.0
-- Rust windows_x86_64_gnu 0.52.6: MIT OR Apache-2.0
-- Rust windows_x86_64_gnu 0.53.1: MIT OR Apache-2.0
-- Rust windows_x86_64_msvc 0.52.6: MIT OR Apache-2.0
-- Rust windows_x86_64_msvc 0.53.1: MIT OR Apache-2.0
-- Rust winnow 0.5.40: MIT
-- Rust winnow 0.7.15: MIT
-- Rust winnow 1.0.4: MIT
-- Rust winreg 0.55.0: MIT
-- Rust writeable 0.6.4: Unicode-3.0
-- Rust wry 0.55.1: Apache-2.0 OR MIT
-- Rust x11 2.21.0: MIT
-- Rust x11-dl 2.21.0: MIT
-- Rust yoke 0.8.3: Unicode-3.0
-- Rust yoke-derive 0.8.3: Unicode-3.0
-- Rust zerofrom 0.1.8: Unicode-3.0
-- Rust zerofrom-derive 0.1.8: Unicode-3.0
-- Rust zeroize 1.9.0: Apache-2.0 OR MIT
-- Rust zerotrie 0.2.5: Unicode-3.0
-- Rust zerovec 0.11.8: Unicode-3.0
-- Rust zerovec-derive 0.11.6: Unicode-3.0
-- Rust zlib-rs 0.6.8: Zlib
-- Rust zmij 1.0.23: MIT
+Generated by `scripts/generate-notices.py`; do not edit the lists by hand.
 
-## Optional user-installed Piper engine (0.2.0)
+## JavaScript packages (40)
 
-The optional setup script installs `piper-tts==1.4.2` from the user's Python package index. Piper engine code and voice model weights are not included in this distribution. The OHF Piper project uses GPL-3.0; individual models carry their own licenses/model cards. Consult the downloaded packages' license files before redistributing them. DocuVoice's adapter uses the documented Piper Python API in a separate process.
+- @napi-rs/canvas 1.0.9: MIT
+- @napi-rs/canvas-win32-x64-msvc 1.0.9: MIT
+- @tauri-apps/api 2.13.0: Apache-2.0 OR MIT
+- @types/react 19.3.0: MIT
+- @types/trusted-types 2.0.7: MIT
+- @xmldom/xmldom 0.8.15: MIT
+- argparse 1.0.10: MIT
+- base64-js 1.5.1: MIT
+- bluebird 3.4.7: MIT
+- core-util-is 1.0.3: MIT
+- csstype 3.2.3: MIT
+- dingbat-to-unicode 1.0.2: BSD-2-Clause
+- dompurify 3.5.1: (MPL-2.0 OR Apache-2.0)
+- duck 0.1.12: BSD
+- immediate 3.0.6: MIT
+- inherits 2.0.4: ISC
+- isarray 1.0.0: MIT
+- jszip 3.10.2: (MIT OR GPL-3.0-or-later)
+- lie 3.3.0: MIT
+- lop 0.4.2: BSD-2-Clause
+- lucide-react 0.468.0: ISC
+- mammoth 1.12.3: BSD-2-Clause
+- marked 18.4.2: MIT
+- option 0.2.4: BSD-2-Clause
+- pako 1.0.11: (MIT AND Zlib)
+- path-is-absolute 1.0.1: MIT
+- pdfjs-dist 6.3.289: Apache-2.0
+- process-nextick-args 2.0.1: MIT
+- react 19.3.0: MIT
+- react-dom 19.3.0: MIT
+- readable-stream 2.3.8: MIT
+- safe-buffer 5.1.2: MIT
+- scheduler 0.28.0: MIT
+- setimmediate 1.0.5: MIT
+- sprintf-js 1.0.3: BSD-3-Clause
+- string_decoder 1.1.1: MIT
+- underscore 1.13.8: MIT
+- util-deprecate 1.0.2: MIT
+- xmlbuilder 10.1.1: MIT
+- zustand 5.0.15: MIT
+
+## Rust crates (298)
+
+- adler2 2.0.1: 0BSD OR MIT OR Apache-2.0
+- aho-corasick 1.1.5: Unlicense OR MIT
+- alloc-no-stdlib 3.0.0: BSD-3-Clause
+- alloc-stdlib 0.3.0: BSD-3-Clause
+- anyhow 1.0.105: MIT OR Apache-2.0
+- atomic-waker 1.1.2: Apache-2.0 OR MIT
+- base64 0.22.1: MIT OR Apache-2.0
+- base64 0.23.1: MIT OR Apache-2.0
+- bit-set 0.11.1: Apache-2.0 OR MIT
+- bit-vec 0.10.2: Apache-2.0 OR MIT
+- bitflags 2.13.2: MIT OR Apache-2.0
+- block-buffer 0.10.4: MIT OR Apache-2.0
+- block-buffer 0.12.3: MIT OR Apache-2.0
+- brotli 9.1.6: BSD-3-Clause AND MIT
+- brotli-decompressor 6.4.2: BSD-3-Clause OR MIT
+- byteorder 1.5.1: Unlicense OR MIT
+- bytes 1.12.2: MIT
+- camino 1.2.6: MIT OR Apache-2.0
+- cargo-platform 0.3.3: MIT OR Apache-2.0
+- cargo_metadata 0.23.1: MIT
+- cargo_toml 1.0.1: Apache-2.0 OR MIT
+- cc 1.15.0: MIT OR Apache-2.0
+- cfb 0.14.0: MIT
+- cfg-if 1.0.5: MIT OR Apache-2.0
+- cfg_aliases 0.2.2: MIT
+- chacha20 0.10.2: MIT OR Apache-2.0
+- const-oid 0.10.3: Apache-2.0 OR MIT
+- cookie 0.18.4: MIT OR Apache-2.0
+- cpufeatures 0.2.17: MIT OR Apache-2.0
+- cpufeatures 0.3.2: MIT OR Apache-2.0
+- crc32fast 1.5.6: MIT OR Apache-2.0
+- crossbeam-channel 0.5.17: MIT OR Apache-2.0
+- crossbeam-utils 0.8.23: MIT OR Apache-2.0
+- crypto-common 0.1.7: MIT OR Apache-2.0
+- crypto-common 0.2.2: MIT OR Apache-2.0
+- cssparser 0.38.0: MPL-2.0
+- cssparser-macros 0.7.1: MPL-2.0
+- ctor 1.0.15: Apache-2.0 OR MIT
+- darling 0.24.1: MIT
+- darling_core 0.24.1: MIT
+- darling_macro 0.24.1: MIT
+- deranged 0.5.9: MIT OR Apache-2.0
+- derive_more 2.1.1: MIT
+- derive_more-impl 2.1.1: MIT
+- digest 0.10.7: MIT OR Apache-2.0
+- digest 0.11.3: MIT OR Apache-2.0
+- dirs 7.0.0: MIT OR Apache-2.0
+- dirs-sys 0.5.0: MIT OR Apache-2.0
+- displaydoc 0.2.7: MIT OR Apache-2.0
+- dom_query 0.30.0: MIT
+- dpi 0.1.2: Apache-2.0 AND MIT
+- dtoa 1.0.11: MIT OR Apache-2.0
+- dtoa-short 0.3.5: MPL-2.0
+- dunce 1.0.5: CC0-1.0 OR MIT-0 OR Apache-2.0
+- dyn-clone 1.0.20: MIT OR Apache-2.0
+- embed-resource 3.0.12: MIT
+- equivalent 1.0.3: Apache-2.0 OR MIT
+- erased-serde 0.4.12: MIT OR Apache-2.0
+- fallible-iterator 0.3.0: MIT OR Apache-2.0
+- fallible-streaming-iterator 0.1.9: MIT OR Apache-2.0
+- fastrand 2.5.0: Apache-2.0 OR MIT
+- fdeflate 0.3.7: MIT OR Apache-2.0
+- find-msvc-tools 0.1.18: MIT OR Apache-2.0
+- flate2 1.1.11: MIT OR Apache-2.0
+- fnv 1.0.7: Apache-2.0  OR  MIT
+- foldhash 0.2.0: Zlib
+- form_urlencoded 1.2.3: MIT OR Apache-2.0
+- futures-channel 0.3.34: MIT OR Apache-2.0
+- futures-core 0.3.34: MIT OR Apache-2.0
+- futures-io 0.3.34: MIT OR Apache-2.0
+- futures-macro 0.3.34: MIT OR Apache-2.0
+- futures-sink 0.3.34: MIT OR Apache-2.0
+- futures-task 0.3.34: MIT OR Apache-2.0
+- futures-util 0.3.34: MIT OR Apache-2.0
+- generic-array 0.14.7: MIT
+- getrandom 0.2.17: MIT OR Apache-2.0
+- getrandom 0.3.4: MIT OR Apache-2.0
+- getrandom 0.4.4: MIT OR Apache-2.0
+- glob 0.3.4: MIT OR Apache-2.0
+- hashbrown 0.17.2: MIT OR Apache-2.0
+- hashlink 0.12.3: MIT OR Apache-2.0
+- heck 0.5.0: MIT OR Apache-2.0
+- html5ever 0.40.1: MIT OR Apache-2.0
+- http 1.6.0: MIT OR Apache-2.0
+- http-body 1.1.0: MIT
+- http-body-util 0.1.5: MIT
+- httparse 1.10.1: MIT OR Apache-2.0
+- hybrid-array 0.4.16: MIT OR Apache-2.0
+- hyper 1.13.1: MIT
+- hyper-rustls 0.27.11: Apache-2.0 OR ISC OR MIT
+- hyper-util 0.1.22: MIT
+- ico 0.6.0: MIT
+- icu_collections 2.4.0: Unicode-3.0
+- icu_locale_core 2.4.0: Unicode-3.0
+- icu_normalizer 2.4.0: Unicode-3.0
+- icu_normalizer_data 2.4.0: Unicode-3.0
+- icu_properties 2.4.0: Unicode-3.0
+- icu_properties_data 2.4.0: Unicode-3.0
+- icu_provider 2.4.0: Unicode-3.0
+- ident_case 1.0.1: MIT OR Apache-2.0
+- idna 1.1.0: MIT OR Apache-2.0
+- idna_adapter 1.2.2: Apache-2.0 OR MIT
+- indexmap 2.15.0: Apache-2.0 OR MIT
+- infer 0.22.0: MIT
+- ipnet 2.12.3: MIT OR Apache-2.0
+- itoa 1.0.19: MIT OR Apache-2.0
+- json-patch 5.0.0: MIT OR Apache-2.0
+- jsonptr 0.8.2: MIT OR Apache-2.0
+- keyboard-types 0.8.3: MIT OR Apache-2.0
+- keyring 3.6.3: MIT OR Apache-2.0
+- libc 0.2.191: MIT OR Apache-2.0
+- libsqlite3-sys 0.41.0: MIT
+- litemap 0.8.3: Unicode-3.0
+- lock_api 0.4.14: MIT OR Apache-2.0
+- log 0.4.35: MIT OR Apache-2.0
+- lru-slab 0.1.3: MIT OR Apache-2.0 OR Zlib
+- markup5ever 0.40.0: MIT OR Apache-2.0
+- memchr 2.8.4: Unlicense OR MIT
+- mime 0.3.18: MIT OR Apache-2.0
+- miniz_oxide 0.8.9: MIT OR Zlib OR Apache-2.0
+- miniz_oxide 0.9.1: MIT OR Zlib OR Apache-2.0
+- mio 1.2.6: MIT
+- muda 0.22.3: Apache-2.0 OR MIT
+- new_debug_unreachable 1.0.6: MIT
+- num-conv 0.2.2: MIT OR Apache-2.0
+- once_cell 1.21.4: MIT OR Apache-2.0
+- option-ext 0.2.0: MPL-2.0
+- parking_lot 0.12.5: MIT OR Apache-2.0
+- parking_lot_core 0.9.12: MIT OR Apache-2.0
+- percent-encoding 2.3.2: MIT OR Apache-2.0
+- phf 0.14.0: MIT
+- phf_codegen 0.14.0: MIT
+- phf_generator 0.14.0: MIT
+- phf_macros 0.14.0: MIT
+- phf_shared 0.14.0: MIT
+- pin-project-lite 0.2.19: Apache-2.0 OR MIT
+- pkg-config 0.3.34: MIT OR Apache-2.0
+- plist 1.10.5: MIT
+- png 0.18.1: MIT OR Apache-2.0
+- potential_utf 0.1.6: Unicode-3.0
+- powerfmt 0.2.1: MIT OR Apache-2.0
+- precomputed-hash 0.1.1: MIT
+- proc-macro2 1.0.107: MIT OR Apache-2.0
+- quick-xml 0.42.0: MIT
+- quinn 0.11.12: MIT OR Apache-2.0
+- quinn-proto 0.11.19: MIT OR Apache-2.0
+- quinn-udp 0.5.16: MIT OR Apache-2.0
+- quote 1.0.47: MIT OR Apache-2.0
+- rand 0.10.5: MIT OR Apache-2.0
+- rand_core 0.10.1: MIT OR Apache-2.0
+- rand_pcg 0.10.3: MIT OR Apache-2.0
+- raw-window-handle 0.6.2: MIT OR Apache-2.0 OR Zlib
+- regex 1.13.2: MIT OR Apache-2.0
+- regex-automata 0.4.19: MIT OR Apache-2.0
+- regex-syntax 0.8.12: MIT OR Apache-2.0
+- reqwest 0.12.28: MIT OR Apache-2.0
+- ring 0.17.14: Apache-2.0 AND ISC
+- rusqlite 0.44.0: MIT
+- rustc-hash 2.1.5: Apache-2.0 OR MIT
+- rustc_version 0.4.1: MIT OR Apache-2.0
+- rustls 0.23.49: Apache-2.0 OR ISC OR MIT
+- rustls-pki-types 1.16.0: MIT OR Apache-2.0
+- rustls-webpki 0.103.17: ISC
+- ryu 1.0.23: Apache-2.0 OR BSL-1.0
+- same-file 1.0.6: Unlicense OR MIT
+- schemars 0.8.22: MIT
+- schemars_derive 0.8.22: MIT
+- scopeguard 1.2.0: MIT OR Apache-2.0
+- selectors 0.41.0: MPL-2.0
+- semver 1.0.28: MIT OR Apache-2.0
+- serde 1.0.230: MIT OR Apache-2.0
+- serde-untagged 0.1.9: MIT OR Apache-2.0
+- serde_core 1.0.230: MIT OR Apache-2.0
+- serde_derive 1.0.230: MIT OR Apache-2.0
+- serde_derive_internals 0.29.1: MIT OR Apache-2.0
+- serde_json 1.0.157: MIT OR Apache-2.0
+- serde_repr 0.1.21: MIT OR Apache-2.0
+- serde_spanned 1.1.3: MIT OR Apache-2.0
+- serde_urlencoded 0.7.1: MIT OR Apache-2.0
+- serde_with 3.25.0: MIT OR Apache-2.0
+- serde_with_macros 3.25.0: MIT OR Apache-2.0
+- serialize-to-javascript 0.1.2: MIT OR Apache-2.0
+- serialize-to-javascript-impl 0.1.2: MIT OR Apache-2.0
+- servo_arc 0.5.0: MIT OR Apache-2.0
+- sha2 0.10.9: MIT OR Apache-2.0
+- sha2 0.11.3: MIT OR Apache-2.0
+- shlex 2.0.1: MIT OR Apache-2.0
+- simd-adler32 0.3.10: MIT
+- siphasher 1.0.5: MIT OR Apache-2.0
+- slab 0.4.12: MIT
+- smallvec 1.16.7: MIT OR Apache-2.0
+- socket2 0.6.7: MIT OR Apache-2.0
+- stable_deref_trait 1.2.1: MIT OR Apache-2.0
+- static_vcruntime 3.0.0: MIT OR Apache-2.0 OR Zlib
+- string_cache 0.11.0: MIT OR Apache-2.0
+- string_cache_codegen 0.11.2: MIT OR Apache-2.0
+- strsim 0.11.1: MIT
+- subtle 2.6.1: BSD-3-Clause
+- syn 2.0.119: MIT OR Apache-2.0
+- syn 3.0.10: MIT OR Apache-2.0
+- sync_wrapper 1.0.3: Apache-2.0
+- synstructure 0.14.0: MIT
+- tao 0.38.0: Apache-2.0
+- tauri 2.13.1: Apache-2.0 OR MIT
+- tauri-build 2.8.1: Apache-2.0 OR MIT
+- tauri-codegen 2.8.1: Apache-2.0 OR MIT
+- tauri-macros 2.8.1: Apache-2.0 OR MIT
+- tauri-runtime 2.13.1: Apache-2.0 OR MIT
+- tauri-runtime-wry 2.14.0: Apache-2.0 OR MIT
+- tauri-utils 2.11.1: Apache-2.0 OR MIT
+- tauri-winres 0.3.7: MIT
+- tendril 0.5.1: MIT OR Apache-2.0
+- thiserror 2.0.21: MIT OR Apache-2.0
+- thiserror-impl 2.0.21: MIT OR Apache-2.0
+- time 0.3.55: MIT OR Apache-2.0
+- time-core 0.1.9: MIT OR Apache-2.0
+- time-macros 0.2.32: MIT OR Apache-2.0
+- tinystr 0.8.5: Unicode-3.0
+- tinyvec 1.13.3: Zlib OR Apache-2.0 OR MIT
+- tokio 1.54.2: MIT
+- tokio-rustls 0.26.6: MIT OR Apache-2.0
+- toml 1.2.3+spec-1.1.0: MIT OR Apache-2.0
+- toml_datetime 1.1.3+spec-1.1.0: MIT OR Apache-2.0
+- toml_parser 1.1.7+spec-1.1.0: MIT OR Apache-2.0
+- toml_writer 1.2.0+spec-1.1.0: MIT OR Apache-2.0
+- tower 0.5.3: MIT
+- tower-http 0.6.11: MIT
+- tower-layer 0.3.3: MIT
+- tower-service 0.3.3: MIT
+- tracing 0.1.45: MIT
+- tracing-core 0.1.37: MIT
+- tray-icon 0.27.0: MIT OR Apache-2.0
+- try-lock 0.2.5: MIT
+- typeid 1.0.3: MIT OR Apache-2.0
+- typenum 1.20.1: MIT OR Apache-2.0
+- unicode-ident 1.0.27: (MIT OR Apache-2.0) AND Unicode-3.0
+- unicode-segmentation 1.14.0: MIT OR Apache-2.0
+- untrusted 0.9.0: ISC
+- url 2.5.9: MIT OR Apache-2.0
+- urlpattern 0.6.0: MIT
+- utf8_iter 1.1.0: Apache-2.0 OR MIT
+- utf_types 1.0.0: Apache-2.0 OR MIT
+- uuid 1.29.3: Apache-2.0 OR MIT
+- vcpkg 0.2.15: MIT OR Apache-2.0
+- version_check 0.9.5: MIT OR Apache-2.0
+- vswhom 0.1.0: MIT
+- vswhom-sys 0.1.3: MIT
+- walkdir 2.5.1: Unlicense OR MIT
+- want 0.3.2: MIT
+- web-time 1.1.0: MIT OR Apache-2.0
+- web_atoms 0.3.0: MIT OR Apache-2.0
+- webpki-roots 1.0.12: CDLA-Permissive-2.0
+- webview2-com 0.39.1: MIT
+- webview2-com-macros 0.8.1: MIT
+- webview2-com-sys 0.39.1: MIT
+- winapi-util 0.1.11: Unlicense OR MIT
+- window-vibrancy 0.8.1: Apache-2.0 OR MIT
+- windows 0.61.3: MIT OR Apache-2.0
+- windows 0.62.2: MIT OR Apache-2.0
+- windows-collections 0.2.0: MIT OR Apache-2.0
+- windows-collections 0.3.2: MIT OR Apache-2.0
+- windows-core 0.61.2: MIT OR Apache-2.0
+- windows-core 0.62.2: MIT OR Apache-2.0
+- windows-future 0.2.1: MIT OR Apache-2.0
+- windows-future 0.3.2: MIT OR Apache-2.0
+- windows-implement 0.60.2: MIT OR Apache-2.0
+- windows-interface 0.59.3: MIT OR Apache-2.0
+- windows-link 0.1.3: MIT OR Apache-2.0
+- windows-link 0.101.0: MIT OR Apache-2.0
+- windows-link 0.2.1: MIT OR Apache-2.0
+- windows-numerics 0.2.0: MIT OR Apache-2.0
+- windows-numerics 0.3.1: MIT OR Apache-2.0
+- windows-result 0.3.4: MIT OR Apache-2.0
+- windows-result 0.4.1: MIT OR Apache-2.0
+- windows-strings 0.4.2: MIT OR Apache-2.0
+- windows-strings 0.5.1: MIT OR Apache-2.0
+- windows-sys 0.101.0: MIT OR Apache-2.0
+- windows-sys 0.60.2: MIT OR Apache-2.0
+- windows-sys 0.61.2: MIT OR Apache-2.0
+- windows-targets 0.53.5: MIT OR Apache-2.0
+- windows-threading 0.1.0: MIT OR Apache-2.0
+- windows-threading 0.2.1: MIT OR Apache-2.0
+- windows-version 0.1.7: MIT OR Apache-2.0
+- windows_x86_64_msvc 0.53.1: MIT OR Apache-2.0
+- winnow 1.0.5: MIT
+- winreg 0.56.0: MIT
+- writeable 0.6.4: Unicode-3.0
+- wry 0.58.2: Apache-2.0 OR MIT
+- yoke 0.8.4: Unicode-3.0
+- yoke-derive 0.8.4: Unicode-3.0
+- zerofrom 0.1.8: Unicode-3.0
+- zerofrom-derive 0.1.8: Unicode-3.0
+- zeroize 1.9.2: Apache-2.0 OR MIT
+- zerotrie 0.2.5: Unicode-3.0
+- zerovec 0.11.9: Unicode-3.0
+- zerovec-derive 0.11.7: Unicode-3.0
+- zlib-rs 0.6.10: Zlib
+- zmij 1.0.23: MIT
+
+## Bundled data and fonts (4)
+
+- pdf.js character maps (Adobe) bundled with pdfjs-dist: see licence text
+- pdf.js standard fonts (Foxit, Liberation) bundled with pdfjs-dist: see licence text
+- pdf.js image decoders (OpenJPEG, JBIG2, qcms, QuickJS) bundled with pdfjs-dist: see licence text
+- CMUdict word list (Carnegie Mellon University) rev 74790861: BSD-2-Clause
+## Licence choices
+
+Where a component offers a choice of licences, DocuVoice uses it under the permissive option: for example DOMPurify under Apache-2.0 (not MPL-2.0) and JSZip under MIT (not GPL-3.0).
+
+A few Rust crates used by the web view (`cssparser`, `selectors`, `dtoa-short`, `option-ext`) are under MPL-2.0. They are used unmodified; their source is available from https://crates.io at the versions listed above.
+
+## Not included in DocuVoice
+
+These are separate products that DocuVoice can work with. They are not part of this repository or of the installers, and each has its own terms.
+
+- **Piper text-to-speech.** The optional setup script installs `piper-tts` from the Python Package Index into a private environment on the user's PC. Piper is licensed under GPL-3.0. DocuVoice runs it as a separate program and does not contain or link to its code.
+- **Piper voice models.** Downloaded by the user from Hugging Face. Each model has its own licence, shown in its model card; some do not allow commercial use.
+- **Ollama and its models.** Installed separately by the user.
+- **OpenAI speech.** An optional online service used with the user's own API key, under OpenAI's terms.
+- **Microsoft Edge WebView2 Runtime and Windows speech voices.** Microsoft components, licensed by Microsoft. The installer downloads the WebView2 bootstrapper from Microsoft when the runtime is missing.
+
+## Build tools
+
+Development and build tools (TypeScript, Vite, Vitest, Playwright, the Tauri CLI, NSIS and others) are used to build and test DocuVoice. They are not part of the application. Their versions are recorded in `package-lock.json`.
 
 ## Bundled English narration lexicon
 
-Derived from Carnegie Mellon University CMUdict, revision 74790861f652b15e4ac49015a90074ad62a27690. Copyright (C) 1993-2015 Carnegie Mellon University. See licenses/CMUdict.txt for the complete license. Source: https://github.com/cmusphinx/cmudict. The generated word list excludes pronunciations; known spelled initialisms are recorded separately.
+Derived from Carnegie Mellon University CMUdict, revision 74790861f652b15e4ac49015a90074ad62a27690. Copyright (C) 1993-2015 Carnegie Mellon University. See licenses/CMUdict.txt for the complete licence. Source: https://github.com/cmusphinx/cmudict. The generated word list excludes pronunciations; known spelled initialisms are recorded separately.

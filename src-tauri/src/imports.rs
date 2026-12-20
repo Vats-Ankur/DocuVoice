@@ -10,11 +10,11 @@ const OTHER_LIMIT:u64=30*1024*1024;
 pub(crate) type Imports=HashMap<String,Upload>;
 pub(crate) struct Upload {file:Option<File>,path:PathBuf,kind:String,size:u64,written:u64,hash:Sha256}
 impl Drop for Upload {fn drop(&mut self){drop(self.file.take());let _=fs::remove_file(&self.path);}}
-fn valid_size(kind:&str,size:u64)->bool {size>0&&match kind {"pdf"=>size<=PDF_LIMIT,"docx"|"txt"=>size<=OTHER_LIMIT,_=>false}}
-fn valid_header(kind:&str,bytes:&[u8])->bool {match kind {"pdf"=>bytes.starts_with(b"%PDF-"),"docx"=>bytes.starts_with(b"PK"),"txt"=>true,_=>false}}
+fn valid_size(kind:&str,size:u64)->bool {size>0&&match kind {"pdf"=>size<=PDF_LIMIT,"docx"|"txt"|"md"=>size<=OTHER_LIMIT,_=>false}}
+fn valid_header(kind:&str,bytes:&[u8])->bool {match kind {"pdf"=>bytes.starts_with(b"%PDF-"),"docx"=>bytes.starts_with(b"PK"),"txt"|"md"=>true,_=>false}}
 #[tauri::command]
 pub(crate) fn begin_import(kind:String,size:u64,state:State<AppState>)->Result<String,String>{
- if !valid_size(&kind,size){return Err("PDF files must be at most 256 MB; DOCX and TXT files at most 30 MB.".into());}
+ if !valid_size(&kind,size){return Err("PDF files must be at most 256 MB; DOCX, Markdown and TXT files at most 30 MB.".into());}
  let mut imports=state.imports.lock().map_err(err)?;if imports.len()>=2{return Err("Another file import is in progress.".into());}
  static SEQUENCE:AtomicU64=AtomicU64::new(0);
  let token=format!("{:x}",Sha256::digest(format!("{:?}-{}-{}",std::time::SystemTime::now(),std::process::id(),SEQUENCE.fetch_add(1,Ordering::Relaxed))));
@@ -48,4 +48,4 @@ pub(crate) fn read_file_chunk(id:String,offset:u64,length:usize,state:State<AppS
  file.seek(SeekFrom::Start(offset)).map_err(err)?;let mut bytes=vec![0;length];file.read_exact(&mut bytes).map_err(err)?;Ok(base64::engine::general_purpose::STANDARD.encode(bytes))
 }
 #[cfg(test)]
-mod tests {use super::*;#[test]fn limits_are_per_format(){assert!(valid_size("pdf",PDF_LIMIT));assert!(!valid_size("pdf",PDF_LIMIT+1));assert!(!valid_size("txt",OTHER_LIMIT+1));assert!(!valid_size("exe",20));assert!(!valid_size("pdf",0));}#[test]fn checks_file_signature(){assert!(valid_header("pdf",b"%PDF-1.7"));assert!(!valid_header("pdf",b"PKxxx"));}}
+mod tests {use super::*;#[test]fn limits_are_per_format(){assert!(valid_size("pdf",PDF_LIMIT));assert!(!valid_size("pdf",PDF_LIMIT+1));assert!(!valid_size("txt",OTHER_LIMIT+1));assert!(!valid_size("exe",20));assert!(valid_size("md",20));assert!(valid_header("md",b"# Title"));assert!(!valid_size("pdf",0));}#[test]fn checks_file_signature(){assert!(valid_header("pdf",b"%PDF-1.7"));assert!(!valid_header("pdf",b"PKxxx"));}}
