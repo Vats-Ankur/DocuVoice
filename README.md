@@ -164,7 +164,7 @@ Every release is built by GitHub Actions from the tagged source and comes with S
 
 Windows releases are built only by the GitHub Actions workflow in this repository, from the tagged source.
 
-- **Current status:** releases are not yet code-signed. The plan is to sign them with a certificate issued in the maintainer's own name.
+- **Current status:** releases are not yet code-signed. They will be signed through Azure Artifact Signing with a certificate issued in the maintainer's own name.
 - Committers and reviewers: the repository maintainers
 - Approvers: the repository owner
 - Only binaries built from this repository's source will be signed.

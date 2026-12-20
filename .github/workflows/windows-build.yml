@@ -1,7 +1,7 @@
 # DocuVoice Windows build, security checks and signed release.
 #
 # Every push / pull request: unit tests, dependency audits, Rust tests, unsigned build artifact.
-# Tag push (v1.2.3):         the same, then code signing (SignPath, when configured),
+# Tag push (v1.2.3):         the same, then code signing (Azure Artifact Signing, when configured),
 #                            SHA-256 checksums, build-provenance attestation and a GitHub Release.
 #
 # Third-party actions are pinned to full commit SHAs (the comment gives the tag) so a
@@ -22,12 +22,22 @@ jobs:
   build:
     runs-on: windows-latest
     timeout-minutes: 60
+    # Tag builds run in the "release" environment: the Azure sign-in below only trusts
+    # tokens issued for that environment, so branch and pull-request builds cannot sign.
+    environment: ${{ startsWith(github.ref, 'refs/tags/v') && 'release' || '' }}
+    permissions:
+      contents: read
+      id-token: write   # short-lived OIDC token for Azure sign-in; no stored password
     env:
-      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
-      SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-      SIGNPATH_PROJECT_SLUG: ${{ vars.SIGNPATH_PROJECT_SLUG || 'docuvoice' }}
-      SIGNPATH_POLICY_SLUG: ${{ vars.SIGNPATH_POLICY_SLUG || 'release-signing' }}
-      SIGN: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.SIGNPATH_API_TOKEN != '' }}
+      # Repository variables (Settings > Secrets and variables > Actions > Variables).
+      # These are identifiers, not secrets. Signing is skipped until they are set.
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+      SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+      SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+      SIGN: ${{ startsWith(github.ref, 'refs/tags/v') && vars.AZURE_SIGNING_ACCOUNT != '' }}
     steps:
       # Plain git instead of actions/checkout: this repository uses the SHA-256 object
       # format, which the checkout action cannot fetch. The token is passed for this one
@@ -71,49 +81,53 @@ jobs:
       # Smart App Control checks the installed program too, not just the installer.
       - name: Build application executable
         run: npx tauri build --no-bundle -- --locked
-      - name: Upload unsigned application for signing
+      - name: Sign in to Azure (OIDC)
         if: env.SIGN == 'true'
-        id: unsigned-app
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
-          name: unsigned-app
-          path: src-tauri/target/release/docuvoice.exe
-          if-no-files-found: error
+          client-id: ${{ env.AZURE_CLIENT_ID }}
+          tenant-id: ${{ env.AZURE_TENANT_ID }}
+          subscription-id: ${{ env.AZURE_SUBSCRIPTION_ID }}
       - name: Sign application executable
         if: env.SIGN == 'true'
-        uses: signpath/github-action-submit-signing-request@ced31329c0317e779dad2eec2a7c3bb46ea1343e # v1
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
         with:
-          api-token: ${{ env.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ env.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ env.SIGNPATH_POLICY_SLUG }}
-          artifact-configuration-slug: app-exe
-          github-artifact-id: ${{ steps.unsigned-app.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: src-tauri/target/release
+          endpoint: ${{ env.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ env.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ env.SIGNING_PROFILE }}
+          files: ${{ github.workspace }}\src-tauri\target\release\docuvoice.exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: DocuVoice
+          description-url: https://github.com/${{ github.repository }}
 
       - name: Build installer around the (signed) executable
         run: npx tauri bundle --bundles nsis
-      - name: Upload unsigned installer for signing
-        if: env.SIGN == 'true'
-        id: unsigned-installer
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: unsigned-installer
-          path: src-tauri/target/release/bundle/nsis/*.exe
-          if-no-files-found: error
       - name: Sign installer
         if: env.SIGN == 'true'
-        uses: signpath/github-action-submit-signing-request@ced31329c0317e779dad2eec2a7c3bb46ea1343e # v1
+        uses: azure/artifact-signing-action@c7ab2a863ab5f9a846ddb8265964877ef296ee82 # v2.0.0
         with:
-          api-token: ${{ env.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ env.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ env.SIGNPATH_POLICY_SLUG }}
-          artifact-configuration-slug: installer
-          github-artifact-id: ${{ steps.unsigned-installer.outputs.artifact-id }}
-          wait-for-completion: true
-          output-artifact-directory: src-tauri/target/release/bundle/nsis
+          endpoint: ${{ env.SIGNING_ENDPOINT }}
+          signing-account-name: ${{ env.SIGNING_ACCOUNT }}
+          certificate-profile-name: ${{ env.SIGNING_PROFILE }}
+          files-folder: ${{ github.workspace }}\src-tauri\target\release\bundle\nsis
+          files-folder-filter: exe
+          file-digest: SHA256
+          timestamp-rfc3161: http://timestamp.acs.microsoft.com
+          timestamp-digest: SHA256
+          description: DocuVoice Setup
+          description-url: https://github.com/${{ github.repository }}
+      - name: Verify signatures
+        if: env.SIGN == 'true'
+        shell: pwsh
+        run: |
+          $files = @('src-tauri/target/release/docuvoice.exe') + (Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe).FullName
+          foreach ($f in $files) {
+            $sig = Get-AuthenticodeSignature $f
+            "{0}: {1} ({2})" -f $f, $sig.Status, $sig.SignerCertificate.Subject
+            if ($sig.Status -ne 'Valid') { throw "Signature is not valid: $f" }
+          }
 
       - name: Collect release files and checksums
         shell: pwsh

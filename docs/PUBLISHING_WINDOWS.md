@@ -30,35 +30,49 @@ SignPath Foundation signs with *its* name. A certificate that shows **your** nam
 
 A new certificate in your name starts with no SmartScreen reputation, so some users see a warning for the first downloads.
 
-**The free route with someone else's name:** SignPath Foundation signs the GitHub releases, and the Microsoft Store listing points to that same signed installer.
+**Chosen route:** Azure Artifact Signing in the maintainer's own name signs the GitHub releases, and the Microsoft Store listing points to that same signed installer. SignPath Foundation remains the free fallback, with its name on the certificate.
 
 ## 2. Step-by-step
 
 ### Step A: Put DocuVoice on GitHub (you)
 1. Create a **public** repository (for example `DocuVoice`). The MIT licence is already in `LICENSE`.
-2. Turn on **2-factor authentication** on your GitHub account (SignPath requires it).
+2. Turn on **2-factor authentication** on your GitHub account.
 3. Push the contents of `Source/` (not `node_modules`, `target`, or the old unsigned `Windows/` binaries).
 4. In the repository settings, go to **Security → Private vulnerability reporting → Enable** (`SECURITY.md` points people there).
 5. Tag the first release: `git tag v0.3.3 && git push origin v0.3.3`.
    The workflow builds, tests, audits, and creates a **draft** release with `SHA256SUMS.txt` and a provenance attestation. It's unsigned until Step B is done.
 
-### Step B: Free code signing with SignPath Foundation (you apply; about 1–3 weeks)
-1. Apply at **https://signpath.org** → *Apply for a free certificate*. They check that:
-   * the licence is OSI-approved (MIT ✔) and the repository is public,
-   * the binaries are built only by CI from that repository (`windows-build.yml` ✔),
-   * at least one release already exists (Step A ✔),
-   * the README has a **code signing policy** section (already added to `README.md`; fill in your name).
-2. Once approved, in the SignPath web app:
-   * Create the project with slug **`docuvoice`** and connect your GitHub repository as a *Trusted Build System*.
-   * Add two artifact configurations, **`app-exe`** and **`installer`**, by pasting `.signpath/artifact-configurations/*.xml`.
-   * Create the signing policy **`release-signing`** (with approval if you want to approve every release).
-3. In GitHub → *Settings → Secrets and variables → Actions*:
-   * Secret **`SIGNPATH_API_TOKEN`**: the API token of a SignPath CI user with *submitter* rights.
-   * Variable **`SIGNPATH_ORGANIZATION_ID`**: your SignPath organisation ID.
-4. Push a new tag (for example `v0.3.4`). The workflow now signs **`docuvoice.exe` first, then the installer**. That order matters because Smart App Control also checks the installed program. The release job publishes both files. Check:
-   `Get-AuthenticodeSignature .\DocuVoice_0.3.4_x64-setup.exe` should show `Valid`.
+### Step B: Sign with Azure Artifact Signing, in your own name (you; identity check takes 1–30 business days)
 
-Note: with SignPath Foundation, the certificate's publisher name is **"SignPath Foundation"**, not your name. That's normal for this programme. SmartScreen reputation builds up per certificate and file over the first few hundred downloads.
+Individuals must be in the **USA or Canada**. Cost is the **Basic** plan (about US$9.99 a month; confirm on the Azure pricing page). The build workflow is already wired for it and skips signing until the variables in step 7 exist.
+
+1. **Azure account.** Sign up at https://azure.microsoft.com with a personal Microsoft account and create a **pay-as-you-go** subscription. The billing account type must be **Individual**, and its legal name and address must match your government ID exactly. That legal name is what Windows will show as the publisher.
+2. **Register the provider.** Portal → *Subscriptions* → your subscription → *Resource providers* → `Microsoft.CodeSigning` → **Register**.
+3. **Create the signing account.** Portal → search *Artifact Signing Accounts* → **Create**. Pick a resource group, an account name (3–24 letters and digits), a US region such as **East US**, and pricing **Basic**. Note the region's endpoint (East US is `https://eus.codesigning.azure.net/`).
+4. **Give yourself the verifier role.** Signing account → *Access control (IAM)* → *Add role assignment* → **Artifact Signing Identity Verifier** → yourself.
+5. **Verify your identity.** Signing account → *Identity validations* → choose **Individual** in the dropdown → *New identity* → **Public**. Follow the emailed link: it uses the Microsoft Authenticator app and a scan of a passport, driving licence or ID card. Wait until the status is **Completed**.
+6. **Create the certificate profile.** Signing account → *Certificate profiles* → *Create* → **Public Trust** → select your verified identity. Note the profile name.
+7. **Let GitHub sign without a password (OIDC).**
+   * Portal → *Microsoft Entra ID* → *App registrations* → **New registration** (name it `docuvoice-github-signing`). Note the **Application (client) ID** and **Directory (tenant) ID**.
+   * In that app: *Certificates & secrets* → *Federated credentials* → *Add* → **GitHub Actions deploying Azure resources** → organisation `Vats-Ankur`, repository `DocuVoice`, entity type **Environment**, environment name `release`.
+   * Signing account → *Access control (IAM)* → *Add role assignment* → **Artifact Signing Certificate Profile Signer** → the app you just registered.
+   * GitHub → repository *Settings* → *Environments* → **New environment** `release`. Add yourself as a required reviewer if you want to approve each signed release.
+   * GitHub → *Settings* → *Secrets and variables* → *Actions* → **Variables**, add:
+
+     | Variable | Value |
+     |---|---|
+     | `AZURE_CLIENT_ID` | Application (client) ID |
+     | `AZURE_TENANT_ID` | Directory (tenant) ID |
+     | `AZURE_SUBSCRIPTION_ID` | Your subscription ID |
+     | `AZURE_SIGNING_ENDPOINT` | The endpoint from step 3, with the trailing slash |
+     | `AZURE_SIGNING_ACCOUNT` | Signing account name |
+     | `AZURE_SIGNING_PROFILE` | Certificate profile name |
+
+     These are identifiers, not passwords. No secret is stored in GitHub.
+8. **Release.** Push a new tag (for example `v0.3.4`). The workflow signs **`docuvoice.exe` first, then the installer**, because Smart App Control also checks the installed program, and fails if either signature is not valid. Check a download with:
+   `Get-AuthenticodeSignature .\DocuVoice_0.3.4_x64-setup.exe` — it should show `Valid` and your name.
+
+Notes: Azure's certificates are short-lived, so the workflow timestamps every signature; signed files stay valid after the certificate expires. SmartScreen reputation for a new publisher builds up over the first downloads.
 
 ### Step C: Microsoft Store (you; free)
 1. Go to **https://storedeveloper.microsoft.com** → *Get started for free* → **Individual developer**. Sign in with a **personal** Microsoft account (not a work or school account) and complete the ID + selfie verification on your phone.
@@ -73,7 +87,7 @@ Note: with SignPath Foundation, the certificate's publisher name is **"SignPath 
 6. Properties: category *Productivity*; age rating questionnaire (no user-generated content sharing, no purchases).
 7. Submit. Certification usually takes 1–3 business days.
 
-*Fully free alternative without SignPath for the Store only:* convert the installer to **MSIX** with the Microsoft *MSIX Packaging Tool* and upload it as an "MSIX or PWA app". Microsoft signs it during certification. This only helps Store users, not GitHub downloads.
+*Free alternative for the Store only:* convert the installer to **MSIX** with the Microsoft *MSIX Packaging Tool* and upload it as an "MSIX or PWA app". Microsoft signs it during certification. This only helps Store users, not GitHub downloads.
 
 ## 3. Running it on your own PC until then
 * **Recommended:** wait for the first signed CI build (Step B). Don't weaken your PC's protection for one app.
