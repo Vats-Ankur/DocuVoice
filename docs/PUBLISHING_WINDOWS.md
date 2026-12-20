@@ -17,7 +17,20 @@ What fixes it for everyone is a **code signature from a certificate authority th
 | Azure **Artifact Signing** (formerly Trusted Signing) | Azure | Paid monthly subscription; check eligibility for individuals in your country | Yes |
 | Commercial OV certificate (Sectigo, SSL.com, …) | Certificate authority | Roughly US$200–400 a year | Yes |
 
-**The free route that covers both goals:** SignPath Foundation signs the GitHub releases, and the Microsoft Store listing points to that same signed installer.
+### If you want your own name on the certificate
+
+SignPath Foundation signs with *its* name. A certificate that shows **your** name means a certificate authority has checked your identity, and none of them does that free for downloads outside the Store.
+
+| Route | Name Windows shows | Cost | Notes |
+|---|---|---|---|
+| **Microsoft Store (MSIX)** | Your Store publisher name | Free | Microsoft signs the package. Covers Store installs only, not the GitHub download. |
+| **Azure Artifact Signing**, individual | Your legal name | About US$9.99 a month | Individuals in the **USA and Canada only** (checked December 2026). Needs a paid Azure subscription and a government ID check. Trusted by Smart App Control. Works from GitHub Actions. |
+| **Certum Open Source Code Signing** | "Open Source Developer, *Your Name*" | Low yearly fee | Available worldwide; ID check; not for commercially sold software. Use the cloud (SimplySign) version for CI. |
+| **Individual-validated certificate** (SSL.com, Sectigo, …) | Your legal name | Roughly US$200–400 a year | Key lives on a hardware token or the CA's cloud signing service. |
+
+A new certificate in your name starts with no SmartScreen reputation, so some users see a warning for the first downloads.
+
+**The free route with someone else's name:** SignPath Foundation signs the GitHub releases, and the Microsoft Store listing points to that same signed installer.
 
 ## 2. Step-by-step
 

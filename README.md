@@ -163,11 +163,11 @@ Every release is built by GitHub Actions from the tagged source and comes with S
 ## Code signing policy
 
 Windows releases are built only by the GitHub Actions workflow in this repository, from the tagged source.
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
+- **Current status:** releases are not yet code-signed. The plan is to sign them with a certificate issued in the maintainer's own name.
 - Committers and reviewers: the repository maintainers
 - Approvers: the repository owner
-- Every release is approved manually before it is signed. Only binaries built from this repository's source are signed.
+- Only binaries built from this repository's source will be signed.
 
 This program won't transfer any information to other networked systems unless the user explicitly asks for it or turns on an optional cloud feature (see [PRIVACY.md](PRIVACY.md)).
 
@@ -187,5 +187,7 @@ Third-party components keep their own licences:
 - OpenAI and Ollama are separate products with their own terms
 
 ## Release notes
+
+Full history: [CHANGELOG.md](CHANGELOG.md). Downloads: [Releases](https://github.com/Vats-Ankur/DocuVoice/releases).
 
 [0.3.2 controls and voice downloads](docs/UPGRADE_0.3.2.md) · [Large PDFs](docs/LARGE_PDFS.md) · [Scrolling and margins](docs/SCROLLING_FIX.md) · [Reading fixes and assistant](docs/READING_FIXES.md) · [Narration flow](docs/NARRATION_FIX.md) · [0.3.1 fixes](docs/FIXES_0.3.1.md) · [0.3.0 upgrade](docs/UPGRADE_0.3.0.md)
