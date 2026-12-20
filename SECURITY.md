@@ -19,7 +19,7 @@ Each release lists SHA-256 checksums in `SHA256SUMS.txt` and carries a GitHub bu
 ```powershell
 Get-FileHash .\DocuVoice_x64-setup.exe -Algorithm SHA256
 Get-AuthenticodeSignature .\DocuVoice_x64-setup.exe
-gh attestation verify .\DocuVoice_x64-setup.exe --repo OWNER/REPO
+gh attestation verify .\DocuVoice_x64-setup.exe --repo Vats-Ankur/DocuVoice
 ```
 
 The design notes and the latest review are in [docs/SECURITY.md](docs/SECURITY.md) and [docs/SECURITY_REVIEW_ASVS.md](docs/SECURITY_REVIEW_ASVS.md).
