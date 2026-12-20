@@ -123,7 +123,7 @@ jobs:
           Copy-Item src-tauri/target/release/docuvoice.exe (Join-Path $out 'DocuVoice-portable.exe')
           Get-ChildItem $out -File | ForEach-Object { Get-AuthenticodeSignature $_.FullName | Format-Table -AutoSize Status, Path | Out-String | Write-Host }
           Push-Location $out
-          Get-ChildItem -File -Exclude SHA256SUMS.txt | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-ChildItem -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.Name -Algorithm SHA256).Hash.ToLower(), $_.Name } | Set-Content -Encoding ascii SHA256SUMS.txt
           Pop-Location
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
