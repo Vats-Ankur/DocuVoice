@@ -2,7 +2,7 @@
 name = "docuvoice"
 version = "0.3.4"
 license = "Apache-2.0"
-authors = ["Ankur Vats and the DocuVoice contributors"]
+authors = ["Ankur Vats"]
 repository = "https://github.com/Vats-Ankur/DocuVoice"
 description = "Offline document reader with optional neural narration"
 edition = "2021"

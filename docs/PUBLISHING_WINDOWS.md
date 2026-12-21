@@ -30,7 +30,7 @@ SignPath Foundation signs with *its* name. A certificate that shows **your** nam
 
 A new certificate in your name starts with no SmartScreen reputation, so some users see a warning for the first downloads.
 
-**Chosen route:** Azure Artifact Signing in the maintainer's own name signs the GitHub releases, and the Microsoft Store listing points to that same signed installer. SignPath Foundation remains the free fallback, with its name on the certificate.
+**Chosen route (December 2026):** **SignPath Foundation** signs the GitHub releases, for free and from any country. Windows shows "SignPath Foundation" as the verified publisher; the installer, the file details, *Installed apps* and the app show **Ankur Vats** as the publisher (`bundle.publisher` in `tauri.conf.json`). The Microsoft Store listing points to that same signed installer. Azure Artifact Signing was dropped because individuals must live in the USA or Canada.
 
 ## 2. Step-by-step
 
@@ -42,37 +42,30 @@ A new certificate in your name starts with no SmartScreen reputation, so some us
 5. Tag the first release: `git tag v0.3.3 && git push origin v0.3.3`.
    The workflow builds, tests, audits, and creates a **draft** release with `SHA256SUMS.txt` and a provenance attestation. It's unsigned until Step B is done.
 
-### Step B: Sign with Azure Artifact Signing, in your own name (you; identity check takes 1–30 business days)
+### Step B: Sign with SignPath Foundation (you; free; review takes up to a few weeks)
 
-Individuals must be in the **USA or Canada**. Cost is the **Basic** plan (about US$9.99 a month; confirm on the Azure pricing page). The build workflow is already wired for it and skips signing until the variables in step 7 exist.
+SignPath Foundation's conditions ([signpath.org/terms](https://signpath.org/terms)): an OSI licence (Apache-2.0: yes), the software is already released, two-factor sign-in on GitHub and SignPath, a *Code signing policy* section on the project page (the README has it), a privacy policy ([PRIVACY.md](../PRIVACY.md), with optional cloud features off by default), and a manual approval for every release. The build workflow is already wired for it and skips signing until the variable in step 3 exists.
 
-1. **Azure account.** Sign up at https://azure.microsoft.com with a personal Microsoft account and create a **pay-as-you-go** subscription. The billing account type must be **Individual**, and its legal name and address must match your government ID exactly. That legal name is what Windows will show as the publisher.
-2. **Register the provider.** Portal → *Subscriptions* → your subscription → *Resource providers* → `Microsoft.CodeSigning` → **Register**.
-3. **Create the signing account.** Portal → search *Artifact Signing Accounts* → **Create**. Pick a resource group, an account name (3–24 letters and digits), a US region such as **East US**, and pricing **Basic**. Note the region's endpoint (East US is `https://eus.codesigning.azure.net/`).
-4. **Give yourself the verifier role.** Signing account → *Access control (IAM)* → *Add role assignment* → **Artifact Signing Identity Verifier** → yourself.
-5. **Verify your identity.** Signing account → *Identity validations* → choose **Individual** in the dropdown → *New identity* → **Public**. Follow the emailed link: it uses the Microsoft Authenticator app and a scan of a passport, driving licence or ID card. Wait until the status is **Completed**.
-6. **Create the certificate profile.** Signing account → *Certificate profiles* → *Create* → **Public Trust** → select your verified identity. Note the profile name.
-7. **Let GitHub sign without a password (OIDC).**
-   * Portal → *Microsoft Entra ID* → *App registrations* → **New registration** (name it `docuvoice-github-signing`). Note the **Application (client) ID** and **Directory (tenant) ID**.
-   * In that app: *Certificates & secrets* → *Federated credentials* → *Add* → **GitHub Actions deploying Azure resources** → organisation `Vats-Ankur`, repository `DocuVoice`, entity type **Environment**, environment name `release`.
-   * Signing account → *Access control (IAM)* → *Add role assignment* → **Artifact Signing Certificate Profile Signer** → the app you just registered.
-   * GitHub → repository *Settings* → *Environments* → **New environment** `release`. Add yourself as a required reviewer if you want to approve each signed release.
-   * GitHub → *Settings* → *Secrets and variables* → *Actions* → **Variables**, add:
+On a tag the workflow asks SignPath to sign twice, and you approve each request in SignPath (you get an email): **`app`** (`docuvoice.exe`) and then **`installer`** (the NSIS installer, built around the signed program). It waits up to an hour for each approval and fails if either signature isn't valid.
 
-     | Variable | Value |
-     |---|---|
-     | `AZURE_CLIENT_ID` | Application (client) ID |
-     | `AZURE_TENANT_ID` | Directory (tenant) ID |
-     | `AZURE_SUBSCRIPTION_ID` | Your subscription ID |
-     | `AZURE_SIGNING_ENDPOINT` | The endpoint from step 3, with the trailing slash |
-     | `AZURE_SIGNING_ACCOUNT` | Signing account name |
-     | `AZURE_SIGNING_PROFILE` | Certificate profile name |
+1. **Apply** at [signpath.org/apply](https://signpath.org/apply) with:
+   * Project name `DocuVoice`, repository `https://github.com/Vats-Ankur/DocuVoice`, licence Apache-2.0
+   * Code signing policy: `https://github.com/Vats-Ankur/DocuVoice#code-signing-policy`
+   * Privacy policy: `https://github.com/Vats-Ankur/DocuVoice/blob/master/PRIVACY.md`
+   * Build system: GitHub Actions (GitHub-hosted runners); files: `docuvoice.exe` and the NSIS installer
+2. **When approved, in SignPath** (app.signpath.io, with two-factor sign-in):
+   * Note the project **slug**. If it isn't `DocuVoice`, add a GitHub variable `SIGNPATH_PROJECT_SLUG`.
+   * *Trusted build systems*: make sure **GitHub.com** is linked to the project.
+   * *Artifact configurations*: create **`app`** and **`installer`** from [`.signpath/artifact-configurations/app.xml`](../.signpath/artifact-configurations/app.xml) and [`installer.xml`](../.signpath/artifact-configurations/installer.xml). They accept only files whose product name is *DocuVoice* and whose version matches the release.
+   * *Signing policies*: the release policy is usually **`release-signing`** (otherwise add a GitHub variable `SIGNPATH_POLICY_SLUG`). Make yourself **approver**, and the user whose API token the build uses a **submitter**.
+   * Create an **API token** (your user or a dedicated CI user) and copy the **organization ID** from *Settings*.
+3. **In GitHub** (this repository):
+   * *Settings* → *Environments* → `release` → **Add environment secret** `SIGNPATH_API_TOKEN` = the token.
+   * *Settings* → *Secrets and variables* → *Actions* → **Variables** → `SIGNPATH_ORGANIZATION_ID` = the organization ID.
+4. **Release.** Raise the version (see the checklist below), push a new tag (for example `v0.3.5`), approve both signing requests, then check a download with
+   `Get-AuthenticodeSignature .\DocuVoice_0.3.5_x64-setup.exe`: it should show `Valid`. The build fails early if the tag and the version in `tauri.conf.json` differ.
 
-     These are identifiers, not passwords. No secret is stored in GitHub.
-8. **Release.** Push a new tag (for example `v0.3.4`). The workflow signs **`docuvoice.exe` first, then the installer**, because Smart App Control also checks the installed program, and fails if either signature is not valid. Check a download with:
-   `Get-AuthenticodeSignature .\DocuVoice_0.3.4_x64-setup.exe` — it should show `Valid` and your name.
-
-Notes: Azure's certificates are short-lived, so the workflow timestamps every signature; signed files stay valid after the certificate expires. SmartScreen reputation for a new publisher builds up over the first downloads.
+Notes: every signature is timestamped, so signed files stay valid after the certificate expires. SmartScreen reputation for a new release builds up over the first downloads.
 
 ### Step C: Microsoft Store (you; free)
 1. Go to **https://storedeveloper.microsoft.com** → *Get started for free* → **Individual developer**. Sign in with a **personal** Microsoft account (not a work or school account) and complete the ID + selfie verification on your phone.

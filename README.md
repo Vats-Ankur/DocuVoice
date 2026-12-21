@@ -165,12 +165,14 @@ Every release is built by GitHub Actions from the tagged source and comes with S
 
 Windows releases are built only by the GitHub Actions workflow in this repository, from the tagged source.
 
-- **Current status:** releases are not yet code-signed. They will be signed through Azure Artifact Signing with a certificate issued in the maintainer's own name.
-- Committers and reviewers: the repository maintainers
-- Approvers: the repository owner
-- Only binaries built from this repository's source will be signed.
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
 
-This program won't transfer any information to other networked systems unless the user explicitly asks for it or turns on an optional cloud feature (see [PRIVACY.md](PRIVACY.md)).
+- **Committers and reviewers:** [Ankur Vats](https://github.com/Vats-Ankur)
+- **Approvers:** [Ankur Vats](https://github.com/Vats-Ankur)
+
+Only files built from this repository's source are signed (`docuvoice.exe` and the installer), and every signing request is approved by hand. See [docs/PUBLISHING_WINDOWS.md](docs/PUBLISHING_WINDOWS.md).
+
+**Privacy:** this program won't transfer any information to other networked systems unless the user explicitly asks for it or turns on an optional cloud feature (see [PRIVACY.md](PRIVACY.md)).
 
 ## Contributing
 

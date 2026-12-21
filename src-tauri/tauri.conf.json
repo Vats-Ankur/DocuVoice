@@ -43,7 +43,7 @@
         "installMode": "currentUser"
       }
     },
-    "publisher": "DocuVoice contributors",
+    "publisher": "Ankur Vats",
     "copyright": "Copyright 2026 Ankur Vats and the DocuVoice contributors. Apache License 2.0.",
     "category": "Productivity",
     "longDescription": "DocuVoice reads PDF, DOCX, Markdown and TXT documents aloud with offline Windows and Piper voices, keeps your reading position and bookmarks, and can answer questions about a document with a local Ollama model. Documents stay on your computer unless you explicitly enable cloud narration.",
